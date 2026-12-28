@@ -25,6 +25,13 @@ export function youtubeUrl(value: string): string | null {
   }
 }
 
+export function youtubeThumbnailUrl(value: string): string | null {
+  const url = youtubeUrl(value)
+  if (!url) return null
+  const id = new URL(url).searchParams.get('v')
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null
+}
+
 export function isVideo(value: unknown): value is Video {
   if (!value || typeof value !== 'object') return false
   const video = value as Record<string, unknown>

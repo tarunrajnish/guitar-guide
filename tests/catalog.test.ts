@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
-import { isVideo, youtubeUrl } from '../src/catalog.ts'
+import { isVideo, youtubeThumbnailUrl, youtubeUrl } from '../src/catalog.ts'
 
 test('accepts and normalizes direct YouTube video links', () => {
   assert.equal(youtubeUrl('https://youtu.be/abcdefghijk?t=42'), 'https://www.youtube.com/watch?v=abcdefghijk')
@@ -12,6 +12,11 @@ test('rejects invalid and misleading links', () => {
   for (const url of ['http://youtube.com/watch?v=abcdefghijk', 'https://youtube.com.evil.test/watch?v=abcdefghijk', 'https://youtube.com/watch?v=short', 'https://youtu.be/abcdefghijk/extra', 'not a url']) {
     assert.equal(youtubeUrl(url), null)
   }
+})
+
+test('builds YouTube thumbnails only for valid video links', () => {
+  assert.equal(youtubeThumbnailUrl('https://youtu.be/abcdefghijk'), 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg')
+  assert.equal(youtubeThumbnailUrl('https://example.com/watch?v=abcdefghijk'), null)
 })
 
 test('validates catalog records', () => {
