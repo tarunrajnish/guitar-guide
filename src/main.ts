@@ -7,6 +7,17 @@ if (!app) throw new Error('App container is missing')
 
 const escape = (text: string) => text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!)
 const shuffleButton = (label = 'Shuffle video', extraClass = '') => `<button id="shuffle-button" class="shuffle-button ${extraClass}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3.5-1.5 4.7-3M14 7h4l-3-3m3 3-3 3"/></svg><span>${label}</span></button>`
+const thumbnailContent = (url: string, lazy = false) => `<img data-video-thumbnail src="${youtubeThumbnailUrl(url)}" alt=""${lazy ? ' loading="lazy"' : ''} decoding="async"><span class="thumbnail-fallback" hidden><span>Preview unavailable</span><strong>Watch on YouTube ↗</strong></span><span class="play-icon" aria-hidden="true">▶</span>`
+
+app.addEventListener('error', (event) => {
+  const image = event.target
+  if (!(image instanceof HTMLImageElement) || !image.hasAttribute('data-video-thumbnail')) return
+  image.hidden = true
+  const fallback = image.parentElement?.querySelector<HTMLElement>('.thumbnail-fallback')
+  const playIcon = image.parentElement?.querySelector<HTMLElement>('.play-icon')
+  if (fallback) fallback.hidden = false
+  if (playIcon) playIcon.hidden = true
+}, true)
 
 let storageWarning = ''
 function readStorage(key: string): unknown {
@@ -71,9 +82,8 @@ function renderShuffleVideo() {
   const pool = available.length ? available : videos
   const { video, personal } = pool[Math.floor(Math.random() * pool.length)]
   const url = youtubeUrl(video.url)!
-  const thumbnail = youtubeThumbnailUrl(url)
   lastShuffledUrl = url
-  shuffleSection.innerHTML = `<div class="shuffle-pick"><a class="shuffle-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube"><img src="${thumbnail}" alt="" decoding="async"><span class="play-icon" aria-hidden="true">▶</span></a><div class="shuffle-details"><span class="video-card-top">${personal ? '' : 'Warmup / '}${escape(video.focus)}</span><h1>${escape(video.title)}</h1><p class="creator">${escape(video.creator)}</p><a class="shuffle-watch" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Watch video ↗</a>${shuffleButton('Shuffle again', 'shuffle-again')}</div></div>`
+  shuffleSection.innerHTML = `<div class="shuffle-pick"><a class="shuffle-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube">${thumbnailContent(url)}</a><div class="shuffle-details"><span class="video-card-top">${personal ? '' : 'Warmup / '}${escape(video.focus)}</span><h1>${escape(video.title)}</h1><p class="creator">${escape(video.creator)}</p><a class="shuffle-watch" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Watch video ↗</a>${shuffleButton('Shuffle again', 'shuffle-again')}</div></div>`
 }
 shuffleSection?.addEventListener('click', (event) => {
   if ((event.target as HTMLElement).closest('#shuffle-button')) renderShuffleVideo()
@@ -94,8 +104,7 @@ function renderVideos() {
   }
   videoList.innerHTML = visible.map(({ video, personal, index }) => {
     const url = youtubeUrl(video.url)!
-    const thumbnail = youtubeThumbnailUrl(url)
-    return `<article class="video-card"><a class="video-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube"><img src="${thumbnail}" alt="" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true">▶</span></a><div class="video-card-content"><div class="video-card-top"><span>${escape(video.focus)}</span></div><h3>${escape(video.title)}</h3><p class="creator">${escape(video.creator)}</p>${video.note ? `<p class="video-note">${escape(video.note)}</p>` : ''}<div class="video-card-bottom"><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">WATCH ↗</a>${personal ? `<button data-remove="${index}" aria-label="Remove ${escape(video.title)}">REMOVE</button>` : ''}</div></div></article>`
+    return `<article class="video-card"><a class="video-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube">${thumbnailContent(url, true)}</a><div class="video-card-content"><div class="video-card-top"><span>${escape(video.focus)}</span></div><h3>${escape(video.title)}</h3><p class="creator">${escape(video.creator)}</p>${video.note ? `<p class="video-note">${escape(video.note)}</p>` : ''}<div class="video-card-bottom"><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">WATCH ↗</a>${personal ? `<button data-remove="${index}" aria-label="Remove ${escape(video.title)}">REMOVE</button>` : ''}</div></div></article>`
   }).join('')
 }
 categoryCards?.addEventListener('click', (event) => {
