@@ -34,11 +34,11 @@ if (catalogVideos.length !== catalog.length) storageWarning = 'Some entries in s
 
 app.innerHTML = `
   <div class="shell">
-    <header class="topbar"><a class="brand" href="#" aria-label="Guitar Guide home"><span class="brand-mark">g<span>.</span></span><span>guitar guide<small>WARM-UP LIBRARY</small></span></a><nav aria-label="Main navigation"><a href="#videos">Videos</a></nav><span class="top-note">${catalogVideos.length} VIDEOS</span></header>
+    <header class="topbar"><a class="brand" href="#" aria-label="Guitar Guide home"><span class="brand-mark">g<span>.</span></span><span>Guitar Guide</span></a><nav aria-label="Main navigation"><a id="all-videos-link" href="#videos">All Videos</a><a href="#categories">Warmup</a></nav></header>
     <main>
-      <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="line"></span> GUITAR PRACTICE</div><h1>Guitar<br><em>warm-ups.</em></h1><p>${catalogVideos.length} videos for picking, fingerwork, rhythm, and coordination.</p><div class="hero-actions"><a class="button button-primary" href="#videos">Browse videos <span>↗</span></a></div><div class="hero-foot"><span>LEFT + RIGHT HAND</span><span>${catalogVideos.length} VIDEOS</span></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-disc"><div class="disc-label">GUITAR GUIDE<br><strong>WARM-UP<br>LIBRARY</strong><span>${catalogVideos.length} VIDEO LESSONS</span></div><div class="disc-hole"></div></div><div class="art-stamp">${catalogVideos.length}<br>VIDEOS<span>✳</span></div><div class="art-caption">FINGERWORK<br>+ PICKING</div></div></section>
-      <section class="library section" id="videos"><div class="section-heading library-heading"><div><div class="eyebrow"><span class="line"></span> VIDEO LIBRARY</div><h2>Warm-up<br><em>videos.</em></h2></div><button class="button button-dark" id="show-form">Add video <span>＋</span></button></div><div class="library-toolbar"><div id="filters" class="filters" aria-label="Filter videos"></div><span id="video-count"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${focuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
-    </main><footer><div class="footer-brand">g<span>.</span> <strong>guitar guide</strong></div><span>${catalogVideos.length} WARM-UP VIDEOS</span></footer><div id="storage-warning" role="status"></div>
+      <section class="category-home section" id="categories"><div class="guide-title"><h1>GUITAR GUIDE</h1><p><strong>WARM-UP</strong><strong>LIBRARY</strong><span>${catalogVideos.length} VIDEO LESSONS</span></p></div><div id="category-cards" class="category-grid"></div></section>
+      <section class="library section" id="videos"><div class="section-heading library-heading"><h2>All Videos</h2><button class="button button-dark" id="show-form">Add video <span>＋</span></button></div><div class="library-toolbar"><span id="video-count"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${focuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
+    </main><div id="storage-warning" role="status"></div>
   </div>`
 
 const get = <T extends HTMLElement>(selector: string): T => {
@@ -52,13 +52,16 @@ function renderWarning() {
   warning.hidden = !storageWarning
 }
 
-const filters = get('#filters')
+const categoryCards = get('#category-cards')
 const videoList = get('#video-list')
 const count = get('#video-count')
 const form = get<HTMLFormElement>('#video-form')
 function renderVideos() {
-  filters.innerHTML = ['All', ...focuses].map((focus) => `<button data-filter="${focus}" class="${filter === focus ? 'active' : ''}" aria-pressed="${filter === focus}">${focus}</button>`).join('')
   const videos: { video: Video; personal: boolean; index?: number }[] = [...catalogVideos.map((video) => ({ video, personal: false })), ...personalVideos.map((video, index) => ({ video, personal: true, index }))]
+  categoryCards.innerHTML = focuses.map((focus, index) => {
+    const total = videos.filter(({ video }) => video.focus === focus).length
+    return `<button class="category-card" data-category="${escape(focus)}" aria-pressed="${filter === focus}"><span class="category-index">0${index + 1}</span><span class="category-name">${escape(focus)}</span><span class="category-total">${total} ${total === 1 ? 'VIDEO' : 'VIDEOS'} <span aria-hidden="true">↗</span></span></button>`
+  }).join('')
   const visible = videos.filter(({ video }) => filter === 'All' || video.focus === filter)
   count.textContent = `${visible.length} ${visible.length === 1 ? 'VIDEO' : 'VIDEOS'}`
   if (!visible.length) {
@@ -71,10 +74,14 @@ function renderVideos() {
     return `<article class="video-card"><a class="video-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube"><img src="${thumbnail}" alt="" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true">▶</span></a><div class="video-card-content"><div class="video-card-top"><span>${escape(video.focus)}</span></div><h3>${escape(video.title)}</h3><p class="creator">${escape(video.creator)}</p>${video.note ? `<p class="video-note">${escape(video.note)}</p>` : ''}<div class="video-card-bottom"><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">WATCH ↗</a>${personal ? `<button data-remove="${index}" aria-label="Remove ${escape(video.title)}">REMOVE</button>` : ''}</div></div></article>`
   }).join('')
 }
-filters.addEventListener('click', (event) => {
-  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]')
-  if (button?.dataset.filter) { filter = button.dataset.filter; renderVideos() }
+categoryCards.addEventListener('click', (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-category]')
+  if (!button?.dataset.category) return
+  filter = button.dataset.category
+  renderVideos()
+  get('#videos').scrollIntoView({ behavior: 'smooth' })
 })
+get('#all-videos-link').addEventListener('click', () => { filter = 'All'; renderVideos() })
 videoList.addEventListener('click', (event) => {
   if ((event.target as HTMLElement).closest('[data-empty-add]')) {
     form.hidden = false
