@@ -64,11 +64,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .shuffle-pick { width: min(1120px, 100%); display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 42px; }
 .shuffle-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #29352a; }
 .shuffle-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.shuffle-details { display: flex; flex-direction: column; align-items: flex-start; }
+.shuffle-details { position: relative; min-height: 400px; padding-bottom: 72px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .shuffle-details h1 { margin: 15px 0 8px; font: 400 clamp(26px, 3vw, 42px)/1.12 "DM Serif Display", Georgia, serif; }
 .shuffle-details .creator { color: #bbc1b7; }
 .shuffle-watch { margin-top: 21px; color: #d5a07a; font-size: 11px; font-weight: 700; }
-.shuffle-again { min-width: 190px; min-height: 54px; margin-top: 25px; padding: 14px 18px; font-size: 12px; }
+.shuffle-again { position: absolute; bottom: 0; left: 0; min-width: 190px; min-height: 54px; margin: 0; padding: 14px 18px; font-size: 12px; }
 
 .category-home {
   min-height: 420px;
@@ -160,8 +160,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .brand-mark { font-size: 38px; }
   .shuffle-hero { min-height: 564px; padding: 32px 6%; }
   .shuffle-pick { grid-template-columns: 1fr; gap: 20px; }
+  .shuffle-details { min-height: 320px; }
   .shuffle-details h1 { font-size: 26px; }
-  .shuffle-again { margin-top: 18px; }
   .section { padding: 60px 6%; }
   .section-heading { align-items: flex-end; gap: 15px; margin-bottom: 28px; }
   .category-home { min-height: 0; }
