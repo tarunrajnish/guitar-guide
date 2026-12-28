@@ -28,16 +28,17 @@ function writeStorage(key: string, value: unknown): void {
 const storedVideos = readStorage('guitar-guide-videos')
 let personalVideos: Video[] = Array.isArray(storedVideos) ? storedVideos.filter(isVideo) : []
 let filter = 'All'
+const isWarmupPage = window.location.pathname.endsWith('/warmup.html')
 const videoData: unknown[] = catalog
 const catalogVideos: Video[] = videoData.filter(isVideo)
 if (catalogVideos.length !== catalog.length) storageWarning = 'Some entries in src/videos.json are invalid and could not be displayed.'
 
 app.innerHTML = `
   <div class="shell">
-    <header class="topbar"><a class="brand" href="#" aria-label="Guitar Guide home"><span class="brand-mark">g<span>.</span></span><span>Guitar Guide</span></a><nav aria-label="Main navigation"><a id="all-videos-link" href="#videos">All Videos</a><a href="#categories">Warmup</a></nav></header>
+    <header class="topbar"><a class="brand" href="./" aria-label="Guitar Guide home"><span class="brand-mark">g<span>.</span></span><span>Guitar Guide</span></a><nav aria-label="Main navigation"><a href="./all-videos.html">All Videos</a><a href="./warmup.html">Warmup</a></nav></header>
     <main>
-      <section class="category-home section" id="categories"><div class="guide-title"><h1>GUITAR GUIDE</h1><p><strong>WARM-UP</strong><strong>LIBRARY</strong><span>${catalogVideos.length} VIDEO LESSONS</span></p></div><div id="category-cards" class="category-grid"></div></section>
-      <section class="library section" id="videos"><div class="section-heading library-heading"><h2>All Videos</h2><button class="button button-dark" id="show-form">Add video <span>＋</span></button></div><div class="library-toolbar"><span id="video-count"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${focuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
+      ${isWarmupPage ? `<section class="category-home section" id="categories"><div class="guide-title"><h1>GUITAR GUIDE</h1><p><strong>WARM-UP</strong><strong>LIBRARY</strong><span>${catalogVideos.length} VIDEO LESSONS</span></p></div><div id="category-cards" class="category-grid"></div></section>` : ''}
+      <section class="library section" id="videos"><div class="section-heading library-heading"><h2>${isWarmupPage ? 'Warmup' : 'All Videos'}</h2><button class="button button-dark" id="show-form">Add video <span>＋</span></button></div><div class="library-toolbar"><span id="video-count"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${focuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
     </main><div id="storage-warning" role="status"></div>
   </div>`
 
@@ -52,16 +53,18 @@ function renderWarning() {
   warning.hidden = !storageWarning
 }
 
-const categoryCards = get('#category-cards')
+const categoryCards = document.querySelector<HTMLDivElement>('#category-cards')
 const videoList = get('#video-list')
 const count = get('#video-count')
 const form = get<HTMLFormElement>('#video-form')
 function renderVideos() {
   const videos: { video: Video; personal: boolean; index?: number }[] = [...catalogVideos.map((video) => ({ video, personal: false })), ...personalVideos.map((video, index) => ({ video, personal: true, index }))]
-  categoryCards.innerHTML = focuses.map((focus, index) => {
-    const total = videos.filter(({ video }) => video.focus === focus).length
-    return `<button class="category-card" data-category="${escape(focus)}" aria-pressed="${filter === focus}"><span class="category-index">0${index + 1}</span><span class="category-name">${escape(focus)}</span><span class="category-total">${total} ${total === 1 ? 'VIDEO' : 'VIDEOS'} <span aria-hidden="true">↗</span></span></button>`
-  }).join('')
+  if (categoryCards) {
+    categoryCards.innerHTML = focuses.map((focus, index) => {
+      const total = videos.filter(({ video }) => video.focus === focus).length
+      return `<button class="category-card" data-category="${escape(focus)}" aria-pressed="${filter === focus}"><span class="category-index">0${index + 1}</span><span class="category-name">${escape(focus)}</span><span class="category-total">${total} ${total === 1 ? 'VIDEO' : 'VIDEOS'} <span aria-hidden="true">↗</span></span></button>`
+    }).join('')
+  }
   const visible = videos.filter(({ video }) => filter === 'All' || video.focus === filter)
   count.textContent = `${visible.length} ${visible.length === 1 ? 'VIDEO' : 'VIDEOS'}`
   if (!visible.length) {
@@ -74,14 +77,13 @@ function renderVideos() {
     return `<article class="video-card"><a class="video-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube"><img src="${thumbnail}" alt="" loading="lazy" decoding="async"><span class="play-icon" aria-hidden="true">▶</span></a><div class="video-card-content"><div class="video-card-top"><span>${escape(video.focus)}</span></div><h3>${escape(video.title)}</h3><p class="creator">${escape(video.creator)}</p>${video.note ? `<p class="video-note">${escape(video.note)}</p>` : ''}<div class="video-card-bottom"><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">WATCH ↗</a>${personal ? `<button data-remove="${index}" aria-label="Remove ${escape(video.title)}">REMOVE</button>` : ''}</div></div></article>`
   }).join('')
 }
-categoryCards.addEventListener('click', (event) => {
+categoryCards?.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-category]')
   if (!button?.dataset.category) return
   filter = button.dataset.category
   renderVideos()
   get('#videos').scrollIntoView({ behavior: 'smooth' })
 })
-get('#all-videos-link').addEventListener('click', () => { filter = 'All'; renderVideos() })
 videoList.addEventListener('click', (event) => {
   if ((event.target as HTMLElement).closest('[data-empty-add]')) {
     form.hidden = false

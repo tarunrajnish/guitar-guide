@@ -2,6 +2,8 @@
 
 A warm-up video library for intermediate and advanced guitarists. Built with Vite, TypeScript, and vanilla browser APIs.
 
+The homepage and **All Videos** show the full catalog. **Warmup** opens category filters.
+
 ## Run locally
 
 Requires Node.js 22.18 or newer.
