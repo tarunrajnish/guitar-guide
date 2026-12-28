@@ -1,4 +1,4 @@
-# Guitar Guide
+# T's Guitar Library
 
 A warm-up video library for intermediate and advanced guitarists. Built with Vite, TypeScript, and vanilla browser APIs.
 
