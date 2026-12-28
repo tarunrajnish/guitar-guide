@@ -6,6 +6,7 @@ const app = document.querySelector<HTMLDivElement>('#app')
 if (!app) throw new Error('App container is missing')
 
 const escape = (text: string) => text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!)
+const shuffleButton = (label = 'Shuffle video', extraClass = '') => `<button id="shuffle-button" class="shuffle-button ${extraClass}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3.5-1.5 4.7-3M14 7h4l-3-3m3 3-3 3"/></svg><span>${label}</span></button>`
 
 let storageWarning = ''
 function readStorage(key: string): unknown {
@@ -28,6 +29,7 @@ function writeStorage(key: string, value: unknown): void {
 const storedVideos = readStorage('guitar-guide-videos')
 let personalVideos: Video[] = Array.isArray(storedVideos) ? storedVideos.filter(isVideo) : []
 let filter = 'All'
+let lastShuffledUrl: string | null = null
 const isWarmupPage = window.location.pathname.endsWith('/warmup.html')
 const videoData: unknown[] = catalog
 const catalogVideos: Video[] = videoData.filter(isVideo)
@@ -35,8 +37,9 @@ if (catalogVideos.length !== catalog.length) storageWarning = 'Some entries in s
 
 app.innerHTML = `
   <div class="shell">
-    <header class="topbar"><a class="brand" href="./" aria-label="Guitar Guide home"><span class="brand-mark">g<span>.</span></span><span>Guitar Guide</span></a><nav aria-label="Main navigation"><a href="./all-videos.html">All Videos</a><a href="./warmup.html">Warmup</a></nav></header>
+    <header class="topbar"><a class="brand" href="./" aria-label="Guitar Guide home"><span class="brand-mark">g<span>.</span></span><span>Guitar Guide</span></a><nav aria-label="Main navigation"><a href="./warmup.html">Warmup</a></nav></header>
     <main>
+      ${isWarmupPage ? '' : `<section id="shuffle-section" class="shuffle-hero">${shuffleButton()}</section>`}
       ${isWarmupPage ? `<section class="category-home section" id="categories"><div class="guide-title"><h1>GUITAR GUIDE</h1><p><strong>WARM-UP</strong><strong>LIBRARY</strong><span>${catalogVideos.length} VIDEO LESSONS</span></p></div><div id="category-cards" class="category-grid"></div></section>` : ''}
       <section class="library section" id="videos"><div class="section-heading library-heading"><h2>${isWarmupPage ? 'Warmup' : 'All Videos'}</h2><button class="button button-dark" id="show-form">Add video <span>＋</span></button></div><div class="library-toolbar"><span id="video-count"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${focuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
     </main><div id="storage-warning" role="status"></div>
@@ -54,11 +57,29 @@ function renderWarning() {
 }
 
 const categoryCards = document.querySelector<HTMLDivElement>('#category-cards')
+const shuffleSection = document.querySelector<HTMLElement>('#shuffle-section')
 const videoList = get('#video-list')
 const count = get('#video-count')
 const form = get<HTMLFormElement>('#video-form')
+function getVideos(): { video: Video; personal: boolean; index?: number }[] {
+  return [...catalogVideos.map((video) => ({ video, personal: false })), ...personalVideos.map((video, index) => ({ video, personal: true, index }))]
+}
+function renderShuffleVideo() {
+  const videos = getVideos()
+  if (!videos.length || !shuffleSection) return
+  const available = videos.filter(({ video }) => youtubeUrl(video.url) !== lastShuffledUrl)
+  const pool = available.length ? available : videos
+  const { video } = pool[Math.floor(Math.random() * pool.length)]
+  const url = youtubeUrl(video.url)!
+  const thumbnail = youtubeThumbnailUrl(url)
+  lastShuffledUrl = url
+  shuffleSection.innerHTML = `<div class="shuffle-pick"><a class="shuffle-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube"><img src="${thumbnail}" alt="" decoding="async"><span class="play-icon" aria-hidden="true">▶</span></a><div class="shuffle-details"><span class="video-card-top">${escape(video.focus)}</span><h1>${escape(video.title)}</h1><p class="creator">${escape(video.creator)}</p><a class="shuffle-watch" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Watch video ↗</a>${shuffleButton('Shuffle again', 'shuffle-again')}</div></div>`
+}
+shuffleSection?.addEventListener('click', (event) => {
+  if ((event.target as HTMLElement).closest('#shuffle-button')) renderShuffleVideo()
+})
 function renderVideos() {
-  const videos: { video: Video; personal: boolean; index?: number }[] = [...catalogVideos.map((video) => ({ video, personal: false })), ...personalVideos.map((video, index) => ({ video, personal: true, index }))]
+  const videos = getVideos()
   if (categoryCards) {
     categoryCards.innerHTML = focuses.map((focus, index) => {
       const total = videos.filter(({ video }) => video.focus === focus).length
@@ -95,6 +116,10 @@ videoList.addEventListener('click', (event) => {
   if (!button) return
   personalVideos.splice(Number(button.dataset.remove), 1)
   writeStorage('guitar-guide-videos', personalVideos)
+  if (lastShuffledUrl && !getVideos().some(({ video }) => youtubeUrl(video.url) === lastShuffledUrl)) {
+    lastShuffledUrl = null
+    if (shuffleSection) shuffleSection.innerHTML = shuffleButton()
+  }
   renderVideos()
   renderWarning()
 })
