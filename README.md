@@ -15,7 +15,7 @@ Run `npm test` and `npm run build` to check the app. The production files are wr
 
 ## Video collection
 
-`src/videos.json` is the reviewable, version-controlled video catalog used by the app. It is currently empty: access to YouTube and external discovery sources was unavailable during setup, so no titles or URLs were invented. Add verified entries using the fields described in `src/catalog.ts`. Each URL must be a direct YouTube watch or short link.
+`src/videos.json` is the reviewable, version-controlled catalog used by the app. It contains ten guitar warm-up and technique videos spanning left hand, right hand, synchronization, rhythm, and technique. Titles and creator names were confirmed against YouTube's public oEmbed metadata on 2026-12-28; the notes summarize the corresponding YouTube search listing and chapter topics. Links are direct YouTube watch URLs.
 
 You can also add videos in the app. Those entries and your daily checkmarks are saved in your browser's local storage on that device, not in the repository. Opening a video takes you to YouTube.
 

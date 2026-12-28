@@ -47,7 +47,8 @@ let filter = 'All'
 let remaining = 180
 let endTime: number | null = null
 let timerId: number | undefined
-const catalogVideos: Video[] = catalog.filter(isVideo)
+const videoData: unknown[] = catalog
+const catalogVideos: Video[] = videoData.filter(isVideo)
 if (catalogVideos.length !== catalog.length) storageWarning = 'Some entries in src/videos.json are invalid and could not be displayed.'
 
 app.innerHTML = `

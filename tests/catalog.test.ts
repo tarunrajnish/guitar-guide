@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import { strict as assert } from 'node:assert'
+import { readFileSync } from 'node:fs'
 import { isVideo, youtubeUrl } from '../src/catalog.ts'
 
 test('accepts and normalizes direct YouTube video links', () => {
@@ -18,4 +19,11 @@ test('validates catalog records', () => {
   assert.equal(isVideo(video), true)
   assert.equal(isVideo({ ...video, focus: 'Unknown' }), false)
   assert.equal(isVideo({ ...video, title: ' ' }), false)
+})
+
+test('ships ten distinct, valid videos with links and practice notes', () => {
+  const videos = JSON.parse(readFileSync(new URL('../src/videos.json', import.meta.url), 'utf8')) as unknown[]
+  assert.equal(videos.length, 10)
+  assert.ok(videos.every(isVideo))
+  assert.equal(new Set(videos.map((video) => (video as { url: string }).url)).size, 10)
 })
