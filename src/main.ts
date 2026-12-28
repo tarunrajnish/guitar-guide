@@ -37,7 +37,7 @@ if (catalogVideos.length !== catalog.length) storageWarning = 'Some entries in s
 
 app.innerHTML = `
   <div class="shell">
-    <header class="topbar"><a class="brand" href="./" aria-label="Guitar Guide home"><span class="brand-mark">g<span>.</span></span><span>Guitar Guide</span></a><nav aria-label="Main navigation"><a href="./warmup.html">Warmup</a></nav></header>
+    <header class="topbar"><a class="brand" href="./" aria-label="Guitar Guide home"><span class="brand-mark">g<span>.</span></span><span>Guitar Guide</span></a><nav aria-label="Main navigation"><a href="./warmup.html"${isWarmupPage ? ' aria-current="page"' : ''}>Warmup</a></nav></header>
     <main>
       ${isWarmupPage ? '' : `<section class="shuffle-intro"><p>We gather guitar tutorials from <em>YouTube</em> and categorize them by what you want to work on.</p></section><section id="shuffle-section" class="shuffle-hero">${shuffleButton()}</section>`}
       ${isWarmupPage ? `<section class="category-home section" id="categories"><div class="guide-title"><h1>GUITAR GUIDE</h1><p><strong>WARM-UP</strong><strong>LIBRARY</strong><span>${catalogVideos.length} VIDEO LESSONS</span></p></div><div id="category-cards" class="category-grid"></div></section>` : ''}
