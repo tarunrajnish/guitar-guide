@@ -26,8 +26,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   padding: 0 7.2%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 48px;
   color: #f5f4ed;
   background: #141a13;
   border-bottom: 1px solid #343a31;
@@ -121,6 +120,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .button-primary { color: #1c211a; background: #d6a17b; }
 .button-primary:hover { background: #e2b795; }
 .button-dark { min-width: 140px; color: #fff; background: #29352a; }
+.button:disabled { opacity: .5; cursor: not-allowed; }
 
 .section { padding: 82px 7.2%; }
 .library { background: #eeeee5; }
@@ -166,7 +166,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
-  .topbar { min-height: 68px; padding: 0 6%; }
+  .topbar { min-height: 68px; padding: 0 6%; gap: 24px; }
   .topbar nav { gap: 16px; font-size: 13px; }
   .brand { font-size: 14px; }
   .brand-mark { font-size: 38px; }

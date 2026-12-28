@@ -41,7 +41,7 @@ app.innerHTML = `
     <main>
       ${isWarmupPage ? '' : `<section class="shuffle-intro"><p>We gather guitar tutorials from <em>YouTube</em> and categorize them by what you want to work on.</p></section><section id="shuffle-section" class="shuffle-hero">${shuffleButton()}</section>`}
       ${isWarmupPage ? `<section class="category-home section" id="categories"><div class="guide-title"><h1>T'S GUITAR LIBRARY</h1><p><strong>WARM-UP</strong><strong>LIBRARY</strong><span>${catalogVideos.length} VIDEO LESSONS</span></p></div><div id="category-cards" class="category-grid"></div></section>` : ''}
-      <section class="library section" id="videos"><div class="section-heading library-heading"><h2>${isWarmupPage ? 'Warmup' : 'All Videos'}</h2><button class="button button-dark" id="show-form">Add video <span>＋</span></button></div><div class="library-toolbar"><span id="video-count"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${focuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
+      <section class="library section" id="videos"><div class="section-heading library-heading"><h2>${isWarmupPage ? 'Warmup' : 'All Videos'}</h2><button class="button button-dark" id="show-form" disabled title="Adding videos is temporarily unavailable">Add video <span>＋</span></button></div><div class="library-toolbar"><span id="video-count"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${focuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
     </main><div id="storage-warning" role="status"></div>
   </div>`
 
@@ -69,11 +69,11 @@ function renderShuffleVideo() {
   if (!videos.length || !shuffleSection) return
   const available = videos.filter(({ video }) => youtubeUrl(video.url) !== lastShuffledUrl)
   const pool = available.length ? available : videos
-  const { video } = pool[Math.floor(Math.random() * pool.length)]
+  const { video, personal } = pool[Math.floor(Math.random() * pool.length)]
   const url = youtubeUrl(video.url)!
   const thumbnail = youtubeThumbnailUrl(url)
   lastShuffledUrl = url
-  shuffleSection.innerHTML = `<div class="shuffle-pick"><a class="shuffle-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube"><img src="${thumbnail}" alt="" decoding="async"><span class="play-icon" aria-hidden="true">▶</span></a><div class="shuffle-details"><span class="video-card-top">${escape(video.focus)}</span><h1>${escape(video.title)}</h1><p class="creator">${escape(video.creator)}</p><a class="shuffle-watch" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Watch video ↗</a>${shuffleButton('Shuffle again', 'shuffle-again')}</div></div>`
+  shuffleSection.innerHTML = `<div class="shuffle-pick"><a class="shuffle-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube"><img src="${thumbnail}" alt="" decoding="async"><span class="play-icon" aria-hidden="true">▶</span></a><div class="shuffle-details"><span class="video-card-top">${personal ? '' : 'Warmup / '}${escape(video.focus)}</span><h1>${escape(video.title)}</h1><p class="creator">${escape(video.creator)}</p><a class="shuffle-watch" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Watch video ↗</a>${shuffleButton('Shuffle again', 'shuffle-again')}</div></div>`
 }
 shuffleSection?.addEventListener('click', (event) => {
   if ((event.target as HTMLElement).closest('#shuffle-button')) renderShuffleVideo()
@@ -89,7 +89,7 @@ function renderVideos() {
   const visible = videos.filter(({ video }) => filter === 'All' || video.focus === filter)
   count.textContent = `${visible.length} ${visible.length === 1 ? 'VIDEO' : 'VIDEOS'}`
   if (!visible.length) {
-    videoList.innerHTML = `<div class="empty-state"><h3>${videos.length ? 'No videos in this focus.' : 'No videos yet.'}</h3>${videos.length ? '' : '<button class="text-link" data-empty-add>Add a video ↗</button>'}</div>`
+    videoList.innerHTML = `<div class="empty-state"><h3>${videos.length ? 'No videos in this focus.' : 'No videos yet.'}</h3></div>`
     return
   }
   videoList.innerHTML = visible.map(({ video, personal, index }) => {
@@ -101,15 +101,13 @@ function renderVideos() {
 categoryCards?.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-category]')
   if (!button?.dataset.category) return
-  filter = button.dataset.category
+  const category = button.dataset.category
+  filter = filter === category ? 'All' : category
   renderVideos()
-  get('#videos').scrollIntoView({ behavior: 'smooth' })
-})
-videoList.addEventListener('click', (event) => {
-  if ((event.target as HTMLElement).closest('[data-empty-add]')) {
-    form.hidden = false
-    form.querySelector('input')?.focus()
-  }
+  categoryCards.querySelectorAll<HTMLButtonElement>('[data-category]').forEach((card) => {
+    if (card.dataset.category === category) card.focus({ preventScroll: true })
+  })
+  if (filter !== 'All') get('#videos').scrollIntoView({ behavior: 'smooth' })
 })
 videoList.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-remove]')
@@ -127,6 +125,7 @@ get('#show-form').addEventListener('click', () => { form.hidden = false; form.qu
 get('.close-form').addEventListener('click', () => { form.hidden = true; get('#show-form').focus() })
 form.addEventListener('submit', (event) => {
   event.preventDefault()
+  if (get<HTMLButtonElement>('#show-form').disabled) return
   const data = new FormData(form)
   const url = youtubeUrl(String(data.get('url') ?? ''))
   const candidate = { title: String(data.get('title') ?? '').trim(), creator: String(data.get('creator') ?? '').trim(), url, focus: String(data.get('focus') ?? ''), note: String(data.get('note') ?? '').trim() }
