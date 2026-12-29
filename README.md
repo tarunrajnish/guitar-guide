@@ -19,6 +19,20 @@ npm run dev
 
 Run `npm test` and `npm run build` to check the app. The production files are written to `dist/`.
 
+## Security and deployment
+
+GitHub Actions runs tests, the production build, a high/critical dependency audit,
+CodeQL, and redacted Gitleaks scans of Git history, the working tree, and generated
+files. Deployment runs only from `main` after those jobs succeed. Actions use
+immutable commit pins and job-scoped permissions. Dependabot checks npm and
+GitHub Actions dependencies weekly.
+
+GitHub Pages must be enabled with GitHub Actions as its build source. The site
+uses the `/guitar-guide/` Vite base path, including for local development:
+`http://127.0.0.1:5173/guitar-guide/`. The three HTML entry points are built together.
+Do not add secrets to the catalog, frontend, or generated site. CSP and font
+self-hosting remain separate work requiring a review of external resources.
+
 ## Video collection
 
 `src/videos.json` is the reviewable catalog used by the app. Each entry has a section, title, creator, direct YouTube URL, focus, practice note, and verification details. Getting Started and Warmup have ten videos each. Home and shuffle include both sections; each section page shows only its own videos.
