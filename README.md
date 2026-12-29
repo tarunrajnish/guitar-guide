@@ -1,8 +1,12 @@
 # T's Guitar Library
 
-A warm-up video library for intermediate and advanced guitarists. Built with Vite, TypeScript, and vanilla browser APIs.
+A personal guitar lesson library, from first-time playing to technique warm-ups. Built with Vite, TypeScript, and vanilla browser APIs.
 
-The homepage shows a shuffle button above the full catalog. **Warmup** opens category filters.
+The homepage shows a shuffle button above the full catalog. **Getting Started** is for absolute beginners, with filters for first lessons, guitar basics, first chords, and first songs. **Warmup** keeps the technique collection and its own focus filters. The navigation lists Getting Started before Warmup.
+
+The shuffle-level selector offers All levels, Beginner, Intermediate, and Advanced, and remembers your choice in this browser. Choosing a level immediately picks a matching lesson; future shuffles stay within that level. Unrated legacy videos appear only under All levels. When a level has no matches, the app shows an explicit empty state.
+
+Both section pages use compact focus filters directly above the lessons. Select a focus to update results in place, or **All** to reset. Each filter shows its lesson count; the active filter is highlighted.
 
 ## Run locally
 
@@ -15,10 +19,32 @@ npm run dev
 
 Run `npm test` and `npm run build` to check the app. The production files are written to `dist/`.
 
+## Security and deployment
+
+GitHub Actions runs tests, the production build, a high/critical dependency audit,
+CodeQL, and redacted Gitleaks scans of Git history, the working tree, and generated
+files. Deployment runs only from `main` after those jobs succeed. Actions use
+immutable commit pins and job-scoped permissions. Dependabot checks npm and
+GitHub Actions dependencies weekly.
+
+GitHub Pages must be enabled with GitHub Actions as its build source. The site
+uses the `/guitar-guide/` Vite base path, including for local development:
+`http://127.0.0.1:5173/guitar-guide/`. The three HTML entry points are built together.
+Do not add secrets to the catalog, frontend, or generated site. CSP and font
+self-hosting remain separate work requiring a review of external resources.
+
 ## Video collection
 
-`src/videos.json` is the reviewable catalog used by the app. It contains ten videos on left-hand work, picking, coordination, and rhythm. Titles and creators were confirmed against YouTube's public oEmbed metadata on 2026-12-28. Thumbnails load from YouTube, fit without cropping or zooming, and show a "Preview unavailable" link if loading fails. This applies to the video grid and shuffled picks.
+`src/videos.json` is the reviewable catalog used by the app. Each entry has a section, title, creator, direct YouTube URL, focus, practice note, and verification details. Getting Started and Warmup have ten videos each. Home and shuffle include both sections; each section page shows only its own videos.
 
-Adding videos is temporarily disabled. Previously added videos remain in local storage on that device. Opening a video takes you to YouTube.
+Titles and creators were checked against YouTube's public oEmbed metadata on 2026-12-28. Beginner focus labels and notes are based on the creators' published beginner-course pages, linked in each entry's `selectionSource`. These lessons have not been independently watched and reviewed for instructional quality. Individual-video popularity has not been verified. The catalog distinguishes reported website or publisher reach from video-specific evidence in `popularityEvidence`; the selection is not a most-viewed ranking.
 
-Thumbnail display permission and the applicability of YouTube's API rules to the oEmbed-sourced catalog remain unresolved. These display changes do not establish compliance with [YouTube's Terms](https://www.youtube.com/t/terms) or [API policies](https://developers.google.com/youtube/terms/developer-policies). Durations are omitted until verified from an appropriate source; times in titles are not verified video lengths.
+Video cards and shuffled picks show a suggested level and runtime. All 20 curated lessons have a Beginner, Intermediate, or Advanced label, with the editorial rationale in `levelBasis`. Several warmup ratings are provisional and need review; these labels are not independently reviewed assessments.
+
+Six exact runtimes were verified from creator-published `VideoObject` structured data on 2026-12-28, matched to the catalog's YouTube video ID. Their `durationSeconds`, `durationSource`, and `durationVerifiedAt` fields remain reviewable in the catalog. The other 14 entries have `durationSeconds: null` and display "Duration unavailable". Times in titles are not used as video lengths. Legacy saved videos without this metadata show "Level not set" and "Duration unavailable" without being removed.
+
+Thumbnails load from YouTube, fit without cropping or zooming in video cards and shuffled picks, and show a "Preview unavailable" link if loading fails. The home shuffle teaser uses a blurred, darkened thumbnail as decoration and keeps its brown background when that image is unavailable.
+
+Adding videos is temporarily disabled. Previously added videos remain in local storage on that device. Legacy saved videos without a section stay in Warmup, matching the original collection. Opening a video takes you to YouTube.
+
+Thumbnail display permission and the applicability of YouTube's API rules to the oEmbed-sourced catalog remain unresolved. These display changes do not establish compliance with [YouTube's Terms](https://www.youtube.com/t/terms) or [API policies](https://developers.google.com/youtube/terms/developer-policies). No YouTube pages or transcripts were scraped to obtain runtimes.

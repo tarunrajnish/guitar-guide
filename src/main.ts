@@ -1,6 +1,6 @@
 import './style.css'
 import catalog from './videos.json'
-import { focuses, isVideo, youtubeThumbnailUrl, youtubeUrl, type Video } from './catalog'
+import { formatDuration, getVideoSection, isLevel, isVideo, levels, pickShuffleVideo, sectionFocuses, youtubeThumbnailUrl, youtubeUrl, type Level, type Section, type Video } from './catalog'
 
 const app = document.querySelector<HTMLDivElement>('#app')
 if (!app) throw new Error('App container is missing')
@@ -8,6 +8,7 @@ if (!app) throw new Error('App container is missing')
 const escape = (text: string) => text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!)
 const shuffleButton = (label = 'Shuffle video', extraClass = '') => `<button id="shuffle-button" class="shuffle-button ${extraClass}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3.5-1.5 4.7-3M14 7h4l-3-3m3 3-3 3"/></svg><span>${label}</span></button>`
 const thumbnailContent = (url: string, lazy = false) => `<img data-video-thumbnail src="${youtubeThumbnailUrl(url)}" alt=""${lazy ? ' loading="lazy"' : ''} decoding="async"><span class="thumbnail-fallback" hidden><span>Preview unavailable</span><strong>Watch on YouTube ↗</strong></span><span class="play-icon" aria-hidden="true">▶</span>`
+const videoMetadata = (video: Video) => `<div class="video-metadata"><span class="video-level" data-level="${video.level ?? ''}" title="${video.level ? 'Suggested difficulty level' : 'This saved video has no level assigned'}">${video.level ?? 'Level not set'}</span>${typeof video.durationSeconds === 'number' ? `<time class="video-duration" datetime="PT${video.durationSeconds}S" aria-label="Video duration ${formatDuration(video.durationSeconds)}">${formatDuration(video.durationSeconds)}</time>` : '<span class="video-duration video-duration--unknown">Duration unavailable</span>'}</div>`
 
 app.addEventListener('error', (event) => {
   const image = event.target
@@ -39,20 +40,29 @@ function writeStorage(key: string, value: unknown): void {
 
 const storedVideos = readStorage('guitar-guide-videos')
 let personalVideos: Video[] = Array.isArray(storedVideos) ? storedVideos.filter(isVideo) : []
+const storedShuffleLevel = readStorage('guitar-guide-shuffle-level')
+let shuffleLevel: Level | null = isLevel(storedShuffleLevel) ? storedShuffleLevel : null
+if (storedShuffleLevel !== null && !isLevel(storedShuffleLevel)) storageWarning = 'Your saved shuffle level is invalid. Showing all levels until you choose a new one.'
 let filter = 'All'
 let lastShuffledUrl: string | null = null
-const isWarmupPage = window.location.pathname.endsWith('/warmup.html')
+const pageSection: Section | null = window.location.pathname.endsWith('/getting-started.html')
+  ? 'Getting Started'
+  : window.location.pathname.endsWith('/warmup.html') ? 'Warmup' : null
+const pageFocuses = sectionFocuses[pageSection ?? 'Warmup']
 const videoData: unknown[] = catalog
 const catalogVideos: Video[] = videoData.filter(isVideo)
 if (catalogVideos.length !== catalog.length) storageWarning = 'Some entries in src/videos.json are invalid and could not be displayed.'
+const teaserPool = catalogVideos.filter((video) => shuffleLevel === null || video.level === shuffleLevel)
+const teaserVideo = teaserPool.length ? teaserPool[Math.floor(Math.random() * teaserPool.length)] : null
+const teaserThumbnailUrl = teaserVideo ? youtubeThumbnailUrl(teaserVideo.url) : null
 
 app.innerHTML = `
   <div class="shell">
-    <header class="topbar"><a class="brand" href="./" aria-label="T's Guitar Library home"><span class="brand-mark">T<span>.</span></span><span>T's Guitar Library</span></a><nav aria-label="Main navigation"><a href="./warmup.html"${isWarmupPage ? ' aria-current="page"' : ''}>Warmup</a></nav></header>
+    <header class="topbar"><a class="brand" href="./" aria-label="T's Guitar Library home"><span class="brand-mark">T<span>.</span></span><span>T's Guitar Library</span></a><nav aria-label="Main navigation"><a href="./getting-started.html"${pageSection === 'Getting Started' ? ' aria-current="page"' : ''}>Getting Started</a><a href="./warmup.html"${pageSection === 'Warmup' ? ' aria-current="page"' : ''}>Warmup</a></nav></header>
     <main>
-      ${isWarmupPage ? '' : `<section class="shuffle-intro"><p>We gather guitar tutorials from <em>YouTube</em> and categorize them by what you want to work on.</p></section><section id="shuffle-section" class="shuffle-hero">${shuffleButton()}</section>`}
-      ${isWarmupPage ? `<section class="category-home section" id="categories"><div class="guide-title"><h1>T'S GUITAR LIBRARY</h1><p><strong>WARM-UP</strong><strong>LIBRARY</strong><span>${catalogVideos.length} VIDEO LESSONS</span></p></div><div id="category-cards" class="category-grid"></div></section>` : ''}
-      <section class="library section" id="videos"><div class="section-heading library-heading"><h2>${isWarmupPage ? 'Warmup' : 'All Videos'}</h2><button class="button button-dark" id="show-form" disabled title="Adding videos is temporarily unavailable">Add video <span>＋</span></button></div><div class="library-toolbar"><span id="video-count"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${focuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
+      ${pageSection ? '' : `<section class="shuffle-intro"><p>Your personalized practice portal and window to guitar YouTube.</p></section><section id="shuffle-section" class="shuffle-hero shuffle-hero--teaser"><div class="shuffle-toolbar"><label for="shuffle-level">Shuffle level</label><select id="shuffle-level"><option value="">All levels</option>${levels.map((level) => `<option${shuffleLevel === level ? ' selected' : ''}>${level}</option>`).join('')}</select></div><div id="shuffle-content" class="shuffle-content" aria-live="polite">${teaserThumbnailUrl ? `<div class="shuffle-backdrop" aria-hidden="true"><img data-video-thumbnail src="${teaserThumbnailUrl}" alt="" decoding="async"></div>` : ''}<div class="shuffle-teaser"><h1>Find your next lesson.</h1><p>A guitar lesson, picked at random.</p>${shuffleButton()}</div></div></section>`}
+      ${pageSection ? `<section class="category-home section" id="categories"><div class="guide-title"><h1>${pageSection}</h1><p><strong>${pageSection === 'Getting Started' ? 'ABSOLUTE BEGINNERS' : 'DAILY PRACTICE'}</strong><span>${getVideos().length} VIDEO LESSONS</span></p></div><p class="collection-intro">${pageSection === 'Getting Started' ? 'Just picked up a guitar? Start with a first lesson, get comfortable with the basics, then try your first chords and songs. Choose one lesson and work at your own pace.' : 'Get ready to play with focused warm-ups for your left hand, picking hand, coordination, and rhythm. Choose a lesson and ease into your practice at a comfortable pace.'}</p></section>` : ''}
+      <section class="library section" id="videos"><div class="section-heading library-heading"><h2>${pageSection === 'Getting Started' ? 'Beginner lessons' : pageSection ?? 'All Videos'}</h2><button class="button button-dark" id="show-form" disabled title="Adding videos is temporarily unavailable">Add video <span>＋</span></button></div><div class="library-toolbar">${pageSection ? '<div class="filter-group"><span class="filter-label" id="focus-label">Filter by focus</span><div id="focus-filters" class="focus-filters" role="group" aria-labelledby="focus-label"></div></div>' : ''}<span id="video-count" role="status" aria-atomic="true"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${pageFocuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
     </main><div id="storage-warning" role="status"></div>
   </div>`
 
@@ -67,56 +77,82 @@ function renderWarning() {
   warning.hidden = !storageWarning
 }
 
-const categoryCards = document.querySelector<HTMLDivElement>('#category-cards')
+const focusFilters = document.querySelector<HTMLDivElement>('#focus-filters')
 const shuffleSection = document.querySelector<HTMLElement>('#shuffle-section')
+const shuffleContent = document.querySelector<HTMLDivElement>('#shuffle-content')
+const shuffleLevelSelect = document.querySelector<HTMLSelectElement>('#shuffle-level')
 const videoList = get('#video-list')
 const count = get('#video-count')
 const form = get<HTMLFormElement>('#video-form')
 function getVideos(): { video: Video; personal: boolean; index?: number }[] {
   return [...catalogVideos.map((video) => ({ video, personal: false })), ...personalVideos.map((video, index) => ({ video, personal: true, index }))]
+    .filter(({ video }) => pageSection === null || getVideoSection(video) === pageSection)
 }
 function renderShuffleVideo() {
   const videos = getVideos()
-  if (!videos.length || !shuffleSection) return
-  const available = videos.filter(({ video }) => youtubeUrl(video.url) !== lastShuffledUrl)
-  const pool = available.length ? available : videos
-  const { video, personal } = pool[Math.floor(Math.random() * pool.length)]
+  if (!shuffleSection || !shuffleContent) return
+  const video = pickShuffleVideo(videos.map(({ video }) => video), shuffleLevel, lastShuffledUrl)
+  if (!video) {
+    lastShuffledUrl = null
+    shuffleSection.classList.add('shuffle-hero--teaser')
+    const teaser = document.createElement('div')
+    teaser.className = 'shuffle-teaser'
+    const heading = document.createElement('h1')
+    heading.textContent = `No ${shuffleLevel ? `${shuffleLevel.toLowerCase()} ` : ''}lessons available.`
+    const message = document.createElement('p')
+    message.textContent = shuffleLevel ? 'Choose another level above to find a lesson.' : 'There are no videos in your library yet.'
+    teaser.append(heading, message)
+    shuffleContent.replaceChildren(teaser)
+    return
+  }
+  const personal = personalVideos.includes(video)
   const url = youtubeUrl(video.url)!
   lastShuffledUrl = url
-  shuffleSection.innerHTML = `<div class="shuffle-pick"><a class="shuffle-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube">${thumbnailContent(url)}</a><div class="shuffle-details"><span class="video-card-top">${personal ? '' : 'Warmup / '}${escape(video.focus)}</span><h1>${escape(video.title)}</h1><p class="creator">${escape(video.creator)}</p><a class="shuffle-watch" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Watch video ↗</a>${shuffleButton('Shuffle again', 'shuffle-again')}</div></div>`
+  shuffleSection.classList.remove('shuffle-hero--teaser')
+  shuffleContent.innerHTML = `<div class="shuffle-pick"><a class="shuffle-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube">${thumbnailContent(url)}</a><div class="shuffle-details"><span class="video-card-top">${personal ? '' : `${getVideoSection(video)} / `}${escape(video.focus)}</span><h1>${escape(video.title)}</h1><p class="creator">${escape(video.creator)}</p>${videoMetadata(video)}<a class="shuffle-watch" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Watch video ↗</a>${shuffleButton('Shuffle again', 'shuffle-again')}</div></div>`
 }
+shuffleLevelSelect?.addEventListener('change', () => {
+  const value = shuffleLevelSelect.value
+  if (value !== '' && !isLevel(value)) throw new Error('Unsupported shuffle level')
+  shuffleLevel = value === '' ? null : value
+  writeStorage('guitar-guide-shuffle-level', shuffleLevel)
+  renderShuffleVideo()
+  renderWarning()
+})
 shuffleSection?.addEventListener('click', (event) => {
-  if ((event.target as HTMLElement).closest('#shuffle-button')) renderShuffleVideo()
+  if (!(event.target as HTMLElement).closest('#shuffle-button')) return
+  renderShuffleVideo()
+  shuffleContent?.querySelector<HTMLButtonElement>('#shuffle-button')?.focus({ preventScroll: true })
 })
 function renderVideos() {
   const videos = getVideos()
-  if (categoryCards) {
-    categoryCards.innerHTML = focuses.map((focus, index) => {
-      const total = videos.filter(({ video }) => video.focus === focus).length
-      return `<button class="category-card" data-category="${escape(focus)}" aria-pressed="${filter === focus}"><span class="category-index">0${index + 1}</span><span class="category-name">${escape(focus)}</span><span class="category-total">${total} ${total === 1 ? 'VIDEO' : 'VIDEOS'} <span aria-hidden="true">↗</span></span></button>`
+  if (focusFilters) {
+    focusFilters.innerHTML = ['All', ...pageFocuses].map((focus) => {
+      const total = focus === 'All' ? videos.length : videos.filter(({ video }) => video.focus === focus).length
+      return `<button type="button" class="focus-filter" data-category="${escape(focus)}" aria-pressed="${filter === focus}" aria-controls="video-list"><span>${escape(focus)}</span><span class="filter-count" aria-label="${total} ${total === 1 ? 'video' : 'videos'}">${total}</span></button>`
     }).join('')
   }
   const visible = videos.filter(({ video }) => filter === 'All' || video.focus === filter)
-  count.textContent = `${visible.length} ${visible.length === 1 ? 'VIDEO' : 'VIDEOS'}`
+  count.textContent = filter === 'All' ? `${visible.length} ${visible.length === 1 ? 'VIDEO' : 'VIDEOS'}` : `${visible.length} OF ${videos.length} VIDEOS`
   if (!visible.length) {
     videoList.innerHTML = `<div class="empty-state"><h3>${videos.length ? 'No videos in this focus.' : 'No videos yet.'}</h3></div>`
     return
   }
   videoList.innerHTML = visible.map(({ video, personal, index }) => {
     const url = youtubeUrl(video.url)!
-    return `<article class="video-card"><a class="video-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube">${thumbnailContent(url, true)}</a><div class="video-card-content"><div class="video-card-top"><span>${escape(video.focus)}</span></div><h3>${escape(video.title)}</h3><p class="creator">${escape(video.creator)}</p>${video.note ? `<p class="video-note">${escape(video.note)}</p>` : ''}<div class="video-card-bottom"><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">WATCH ↗</a>${personal ? `<button data-remove="${index}" aria-label="Remove ${escape(video.title)}">REMOVE</button>` : ''}</div></div></article>`
+    return `<article class="video-card"><a class="video-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube">${thumbnailContent(url, true)}</a><div class="video-card-content">${videoMetadata(video)}<div class="video-card-top"><span>${pageSection || personal ? '' : `${getVideoSection(video)} / `}${escape(video.focus)}</span></div><h3>${escape(video.title)}</h3><p class="creator">${escape(video.creator)}</p>${video.note ? `<p class="video-note">${escape(video.note)}</p>` : ''}<div class="video-card-bottom"><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">WATCH ↗</a>${personal ? `<button data-remove="${index}" aria-label="Remove ${escape(video.title)}">REMOVE</button>` : ''}</div></div></article>`
   }).join('')
 }
-categoryCards?.addEventListener('click', (event) => {
+focusFilters?.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-category]')
   if (!button?.dataset.category) return
   const category = button.dataset.category
-  filter = filter === category ? 'All' : category
+  if (filter === category) return
+  filter = category
   renderVideos()
-  categoryCards.querySelectorAll<HTMLButtonElement>('[data-category]').forEach((card) => {
-    if (card.dataset.category === category) card.focus({ preventScroll: true })
+  focusFilters.querySelectorAll<HTMLButtonElement>('[data-category]').forEach((chip) => {
+    if (chip.dataset.category === category) chip.focus({ preventScroll: true })
   })
-  if (filter !== 'All') get('#videos').scrollIntoView({ behavior: 'smooth' })
 })
 videoList.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-remove]')
@@ -125,7 +161,7 @@ videoList.addEventListener('click', (event) => {
   writeStorage('guitar-guide-videos', personalVideos)
   if (lastShuffledUrl && !getVideos().some(({ video }) => youtubeUrl(video.url) === lastShuffledUrl)) {
     lastShuffledUrl = null
-    if (shuffleSection) shuffleSection.innerHTML = shuffleButton()
+    renderShuffleVideo()
   }
   renderVideos()
   renderWarning()
@@ -137,7 +173,7 @@ form.addEventListener('submit', (event) => {
   if (get<HTMLButtonElement>('#show-form').disabled) return
   const data = new FormData(form)
   const url = youtubeUrl(String(data.get('url') ?? ''))
-  const candidate = { title: String(data.get('title') ?? '').trim(), creator: String(data.get('creator') ?? '').trim(), url, focus: String(data.get('focus') ?? ''), note: String(data.get('note') ?? '').trim() }
+  const candidate = { title: String(data.get('title') ?? '').trim(), creator: String(data.get('creator') ?? '').trim(), url, focus: String(data.get('focus') ?? ''), note: String(data.get('note') ?? '').trim(), section: pageSection ?? 'Warmup' }
   const error = get('.form-error')
   if (!isVideo(candidate)) {
     error.textContent = 'Enter a title, creator, and a direct YouTube video link.'

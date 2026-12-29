@@ -1,6 +1,212 @@
 [
   {
+    "section": "Getting Started",
+    "title": "Learn How To Play Guitar - Beginner Guitar Lesson #1",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": null,
+    "creator": "Musora",
+    "url": "https://www.youtube.com/watch?v=_bULnYSWNPE",
+    "focus": "First lesson",
+    "note": "Start here if you have never played a guitar before.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D_bULnYSWNPE&format=json",
+    "selectionSource": "https://www.guitarlessons.com/guitar-lessons/beginner-guitar-quick-start-series/learn-how-to-play-guitar/",
+    "popularityEvidence": {
+      "scope": "publisher",
+      "source": "https://www.musora.com/about",
+      "note": "Musora reports 100,000+ active students and 10M+ social subscribers across its five-instrument business. These figures do not measure this video or GuitarLessons.com's beginner course; individual-video popularity is unverified."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Getting Started",
+    "title": "How to (Really) Hold a Guitar When Playing",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": 256,
+    "durationSource": "https://www.justinguitar.com/guitar-lessons/how-to-hold-your-guitar-b1-102",
+    "durationVerifiedAt": "2026-12-28",
+    "creator": "JustinGuitar",
+    "url": "https://www.youtube.com/watch?v=MlV6WhM9YhE",
+    "focus": "Guitar basics",
+    "note": "Get comfortable holding the guitar before your first chords.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DMlV6WhM9YhE&format=json",
+    "selectionSource": "https://www.justinguitar.com/guitar-lessons/how-to-hold-your-guitar-b1-102",
+    "popularityEvidence": {
+      "scope": "website",
+      "source": "https://www.justinguitar.com/classes/beginner-guitar-course-grade-one",
+      "note": "The creator reports 500,000 registered website students in 2021. This is website reach, not a view count or popularity measurement for this video."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Getting Started",
+    "title": "The Parts Of The Guitar - Beginner Guitar Lesson #4",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": null,
+    "creator": "Musora",
+    "url": "https://www.youtube.com/watch?v=Me2ziS9HS50",
+    "focus": "Guitar basics",
+    "note": "Learn the names of the parts on acoustic and electric guitars.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DMe2ziS9HS50&format=json",
+    "selectionSource": "https://www.guitarlessons.com/guitar-lessons/beginner-guitar-quick-start-series/the-parts-of-the-guitar/",
+    "popularityEvidence": {
+      "scope": "publisher",
+      "source": "https://www.musora.com/about",
+      "note": "Musora reports 100,000+ active students and 10M+ social subscribers across its five-instrument business. These figures do not measure this video or GuitarLessons.com's beginner course; individual-video popularity is unverified."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Getting Started",
+    "title": "The Guitar String Names - Beginner Guitar Lesson #5",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": null,
+    "creator": "Musora",
+    "url": "https://www.youtube.com/watch?v=SV25P2h9vGc",
+    "focus": "Guitar basics",
+    "note": "Learn the open-string names and how the strings are numbered.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DSV25P2h9vGc&format=json",
+    "selectionSource": "https://www.guitarlessons.com/guitar-lessons/beginner-guitar-quick-start-series/the-guitar-string-names/",
+    "popularityEvidence": {
+      "scope": "publisher",
+      "source": "https://www.musora.com/about",
+      "note": "Musora reports 100,000+ active students and 10M+ social subscribers across its five-instrument business. These figures do not measure this video or GuitarLessons.com's beginner course; individual-video popularity is unverified."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Getting Started",
+    "title": "How to Tune Your Guitar For Beginners",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": 426,
+    "durationSource": "https://www.justinguitar.com/guitar-lessons/how-to-tune-a-guitar-for-beginners-b1-101",
+    "durationVerifiedAt": "2026-12-28",
+    "creator": "JustinGuitar",
+    "url": "https://www.youtube.com/watch?v=X2EmpWr9vUc",
+    "focus": "Guitar basics",
+    "note": "Tune up before working through your first lesson.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DX2EmpWr9vUc&format=json",
+    "selectionSource": "https://www.justinguitar.com/guitar-lessons/how-to-tune-a-guitar-for-beginners-b1-101",
+    "popularityEvidence": {
+      "scope": "website",
+      "source": "https://www.justinguitar.com/classes/beginner-guitar-course-grade-one",
+      "note": "The creator reports 500,000 registered website students in 2021. This is website reach, not a view count or popularity measurement for this video."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Getting Started",
+    "title": "How to Read Guitar Chord Charts",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": 194,
+    "durationSource": "https://www.justinguitar.com/guitar-lessons/how-to-read-guitar-chord-boxes-b1-104",
+    "durationVerifiedAt": "2026-12-28",
+    "creator": "JustinGuitar",
+    "url": "https://www.youtube.com/watch?v=LlN2yrFQKzY",
+    "focus": "First chords",
+    "note": "Understand chord diagrams before placing your fingers.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DLlN2yrFQKzY&format=json",
+    "selectionSource": "https://www.justinguitar.com/guitar-lessons/how-to-read-guitar-chord-boxes-b1-104",
+    "popularityEvidence": {
+      "scope": "website",
+      "source": "https://www.justinguitar.com/classes/beginner-guitar-course-grade-one",
+      "note": "The creator reports 500,000 registered website students in 2021. This is website reach, not a view count or popularity measurement for this video."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Getting Started",
+    "title": "How to Play the D Chord on Guitar",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": 513,
+    "durationSource": "https://www.justinguitar.com/guitar-lessons/how-to-play-the-d-chord-b1-105",
+    "durationVerifiedAt": "2026-12-28",
+    "creator": "JustinGuitar",
+    "url": "https://www.youtube.com/watch?v=QkrIZBLZEXw",
+    "focus": "First chords",
+    "note": "Learn the D chord as one of your first chord shapes.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DQkrIZBLZEXw&format=json",
+    "selectionSource": "https://www.justinguitar.com/guitar-lessons/how-to-play-the-d-chord-b1-105",
+    "popularityEvidence": {
+      "scope": "website",
+      "source": "https://www.justinguitar.com/classes/beginner-guitar-course-grade-one",
+      "note": "The creator reports 500,000 registered website students in 2021. This is website reach, not a view count or popularity measurement for this video."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Getting Started",
+    "title": "How to Play the A Chord | Guitar for Beginners",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": 382,
+    "durationSource": "https://www.justinguitar.com/guitar-lessons/how-to-play-the-a-chord-b1-108",
+    "durationVerifiedAt": "2026-12-28",
+    "creator": "JustinGuitar",
+    "url": "https://www.youtube.com/watch?v=1X2rW5ATdLQ",
+    "focus": "First chords",
+    "note": "Learn the A chord before combining it with D in a song.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D1X2rW5ATdLQ&format=json",
+    "selectionSource": "https://www.justinguitar.com/guitar-lessons/how-to-play-the-a-chord-b1-108",
+    "popularityEvidence": {
+      "scope": "website",
+      "source": "https://www.justinguitar.com/classes/beginner-guitar-course-grade-one",
+      "note": "The creator reports 500,000 registered website students in 2021. This is website reach, not a view count or popularity measurement for this video."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Getting Started",
+    "title": "Super EASY 2 Chord Songs | Guitar for Beginners",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": 347,
+    "durationSource": "https://www.justinguitar.com/guitar-lessons/super-easy-2-chord-songs-b1-114",
+    "durationVerifiedAt": "2026-12-28",
+    "creator": "JustinGuitar",
+    "url": "https://www.youtube.com/watch?v=E5do76H_mi0",
+    "focus": "First songs",
+    "note": "Try a song after getting comfortable with the A and D chords.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DE5do76H_mi0&format=json",
+    "selectionSource": "https://www.justinguitar.com/guitar-lessons/super-easy-2-chord-songs-b1-114",
+    "popularityEvidence": {
+      "scope": "website",
+      "source": "https://www.justinguitar.com/classes/beginner-guitar-course-grade-one",
+      "note": "The creator reports 500,000 registered website students in 2021. This is website reach, not a view count or popularity measurement for this video."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Getting Started",
+    "title": "Playing Your First Song - Beginner Guitar Lesson #10",
+    "level": "Beginner",
+    "levelBasis": "Suggested beginner level based on the creator's introductory beginner course, linked in selectionSource.",
+    "durationSeconds": null,
+    "creator": "Musora",
+    "url": "https://www.youtube.com/watch?v=mVOu2DsDV40",
+    "focus": "First songs",
+    "note": "Combine four chords with simple downstrokes after practicing the chord shapes.",
+    "metadataSource": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DmVOu2DsDV40&format=json",
+    "selectionSource": "https://www.guitarlessons.com/guitar-lessons/beginner-guitar-quick-start-series/playing-your-first-song/",
+    "popularityEvidence": {
+      "scope": "publisher",
+      "source": "https://www.musora.com/about",
+      "note": "Musora reports 100,000+ active students and 10M+ social subscribers across its five-instrument business. These figures do not measure this video or GuitarLessons.com's beginner course; individual-video popularity is unverified."
+    },
+    "verifiedAt": "2026-12-28"
+  },
+  {
+    "section": "Warmup",
     "title": "4 Minute ADVANCED Warm-Up Play Along!",
+    "level": "Advanced",
+    "levelBasis": "The verified creator title explicitly identifies this warmup as advanced; instructional difficulty has not been independently reviewed.",
+    "durationSeconds": null,
     "creator": "Jamie Robinson",
     "url": "https://www.youtube.com/watch?v=yzAj5SzpOic",
     "focus": "Synchronization",
@@ -9,7 +215,11 @@
     "verifiedAt": "2026-12-28"
   },
   {
+    "section": "Warmup",
     "title": "2 Minute ADVANCED Warm-Up Play Along!",
+    "level": "Advanced",
+    "levelBasis": "The verified creator title explicitly identifies this warmup as advanced; instructional difficulty has not been independently reviewed.",
+    "durationSeconds": null,
     "creator": "Jamie Robinson",
     "url": "https://www.youtube.com/watch?v=IvC8zWYU62Y",
     "focus": "Synchronization",
@@ -18,7 +228,11 @@
     "verifiedAt": "2026-12-28"
   },
   {
+    "section": "Warmup",
     "title": "BEST 15-Min Play-Along Guitar WARM-UP (Picking Exercises, Finger Training, String Skipping, Rhythm)",
+    "level": "Intermediate",
+    "levelBasis": "Editorial intermediate suggestion for picking, string skipping, and rhythm practice. Difficulty needs independent review.",
+    "durationSeconds": null,
     "creator": "BERNTH",
     "url": "https://www.youtube.com/watch?v=2n6qPXwKfvc",
     "focus": "Rhythm & technique",
@@ -27,7 +241,11 @@
     "verifiedAt": "2026-12-28"
   },
   {
+    "section": "Warmup",
     "title": "Daily Guitar Warm-Up Exercises (for Faster and Stronger Fingers) | Steve Stine",
+    "level": "Intermediate",
+    "levelBasis": "Editorial intermediate suggestion based on the catalog's legato, finger rolls, and string-crossing focus. Difficulty needs independent review.",
+    "durationSeconds": null,
     "creator": "Steve Stine Guitar Lessons",
     "url": "https://www.youtube.com/watch?v=nKjuftVhqko",
     "focus": "Left hand",
@@ -36,7 +254,11 @@
     "verifiedAt": "2026-12-28"
   },
   {
+    "section": "Warmup",
     "title": "Daily Practice Tips for Guitarists #2 - 3 Minute Picking Exercise - Steve Stine Guitar Lesson",
+    "level": "Intermediate",
+    "levelBasis": "Editorial intermediate suggestion for focused alternate-picking practice. Difficulty needs independent review.",
+    "durationSeconds": null,
     "creator": "Steve Stine Guitar Lessons",
     "url": "https://www.youtube.com/watch?v=o3jQRtMoP34",
     "focus": "Right hand",
@@ -45,7 +267,11 @@
     "verifiedAt": "2026-12-28"
   },
   {
+    "section": "Warmup",
     "title": "Finger INDEPENDENCE Workout For Guitarists: 3 Exercises That Actually Work",
+    "level": "Intermediate",
+    "levelBasis": "Provisional editorial intermediate suggestion for this finger-independence workout. The creator's difficulty rating is unverified and needs review.",
+    "durationSeconds": null,
     "creator": "MusicTheoryForGuitar",
     "url": "https://www.youtube.com/watch?v=RAaXrvO9RA8",
     "focus": "Left hand",
@@ -54,7 +280,11 @@
     "verifiedAt": "2026-12-28"
   },
   {
+    "section": "Warmup",
     "title": "6 minute GUITAR WARM-UP: Intermediate to Advanced",
+    "level": "Intermediate",
+    "levelBasis": "The verified title says Intermediate to Advanced; Intermediate is the suggested starting level for this single-label catalog.",
+    "durationSeconds": null,
     "creator": "Sped Spedding",
     "url": "https://www.youtube.com/watch?v=6XgsTVs55Sc",
     "focus": "Rhythm & technique",
@@ -63,7 +293,11 @@
     "verifiedAt": "2026-12-28"
   },
   {
+    "section": "Warmup",
     "title": "2 Minute Guitar Warm Up - Exercises for Speed, Dexterity & Accuracy!",
+    "level": "Intermediate",
+    "levelBasis": "Editorial intermediate suggestion based on the catalog's spiderwalk, scales, and arpeggios focus. Difficulty needs independent review.",
+    "durationSeconds": null,
     "creator": "swiftlessons",
     "url": "https://www.youtube.com/watch?v=Idn5RL7V5HA",
     "focus": "Synchronization",
@@ -72,7 +306,11 @@
     "verifiedAt": "2026-12-28"
   },
   {
+    "section": "Warmup",
     "title": "This 2-Minute Warm-Up Will Fix Your Guitar Dexterity (Quarter notes at 80BPM) FREE PDF!",
+    "level": "Intermediate",
+    "levelBasis": "Provisional editorial intermediate suggestion for this coordination drill. Tempo alone does not establish difficulty; the creator's difficulty rating needs review.",
+    "durationSeconds": null,
     "creator": "Matt Hennager's Guitar Lessons",
     "url": "https://www.youtube.com/watch?v=58dzugQiGoM",
     "focus": "Synchronization",
@@ -81,7 +319,11 @@
     "verifiedAt": "2026-12-28"
   },
   {
+    "section": "Warmup",
     "title": "The Only Warm-Up You Need (Play-Along)",
+    "level": "Intermediate",
+    "levelBasis": "Provisional editorial intermediate suggestion for this coordination warmup. The creator's difficulty rating is unverified and needs review.",
+    "durationSeconds": null,
     "creator": "Guitar Speed Trainer",
     "url": "https://www.youtube.com/watch?v=TZrixeiEO4Y",
     "focus": "Synchronization",
