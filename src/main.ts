@@ -95,7 +95,14 @@ function renderShuffleVideo() {
   if (!video) {
     lastShuffledUrl = null
     shuffleSection.classList.add('shuffle-hero--teaser')
-    shuffleContent.innerHTML = `<div class="shuffle-teaser"><h1>No ${shuffleLevel ? `${shuffleLevel.toLowerCase()} ` : ''}lessons available.</h1><p>${shuffleLevel ? 'Choose another level above to find a lesson.' : 'There are no videos in your library yet.'}</p></div>`
+    const teaser = document.createElement('div')
+    teaser.className = 'shuffle-teaser'
+    const heading = document.createElement('h1')
+    heading.textContent = `No ${shuffleLevel ? `${shuffleLevel.toLowerCase()} ` : ''}lessons available.`
+    const message = document.createElement('p')
+    message.textContent = shuffleLevel ? 'Choose another level above to find a lesson.' : 'There are no videos in your library yet.'
+    teaser.append(heading, message)
+    shuffleContent.replaceChildren(teaser)
     return
   }
   const personal = personalVideos.includes(video)
