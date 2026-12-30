@@ -104,8 +104,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .category-home {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: stretch;
   gap: 40px;
   color: #f5f4ed;
   background: #1a120e;
@@ -123,7 +123,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .guide-title p strong { color: #d5a07a; font-weight: 700; }
 .guide-title p span { margin-left: 10px; }
 .collection-intro { max-width: 720px; margin: -8px 0 0; color: #c7bdb5; font-size: 15px; line-height: 1.7; }
-.shuffle-hero--compact { min-height: 240px; margin: 0; padding: 18px; gap: 18px; border: 1px solid #493022; }
+.shuffle-hero--compact { min-height: 260px; margin: 0; padding: 24px; gap: 24px; border: 1px solid #493022; border-radius: 12px; background: radial-gradient(ellipse at 30% 90%, #49302280, transparent 70%), #211710; }
 .shuffle-hero--compact .shuffle-toolbar { width: 100%; flex-direction: row; align-items: flex-end; gap: 10px; }
 .shuffle-hero--compact .shuffle-toolbar > div { flex: 1; min-width: 0; }
 .shuffle-hero--compact .shuffle-toolbar label { display: block; margin-bottom: 6px; }
@@ -132,17 +132,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .shuffle-hero--compact .shuffle-button svg { width: 18px; height: 18px; }
 .shuffle-hero--compact .shuffle-teaser h2 { margin: 0 0 8px; font: 400 26px/1.15 "DM Serif Display", Georgia, serif; }
 .shuffle-hero--compact .shuffle-teaser p { margin: 0; font-size: 12px; }
-.shuffle-hero--compact .shuffle-pick { grid-template-columns: 100px minmax(0, 1fr); align-items: start; gap: 14px; }
+.shuffle-hero--compact .shuffle-pick { grid-template-columns: minmax(120px, .85fr) minmax(0, 1fr); align-items: center; gap: 18px; }
+.shuffle-hero--compact .shuffle-thumb { border-radius: 6px; }
 .shuffle-hero--compact .shuffle-details { min-height: 0; padding: 0; }
 .shuffle-hero--compact .shuffle-details h2 { margin: 7px 0; font: 400 19px/1.2 "DM Serif Display", Georgia, serif; overflow-wrap: anywhere; }
 .shuffle-hero--compact .shuffle-details .video-card-top { font-size: 8px; }
 .shuffle-hero--compact .shuffle-details .video-metadata { margin: 10px 0 0; gap: 6px; }
 .shuffle-hero--compact .shuffle-watch { margin-top: 12px; }
-.library-level { min-width: 160px; }
+.library-controls { width: 280px; max-width: 100%; margin-left: auto; display: flex; align-items: flex-end; gap: 16px; }
+.library-toolbar > .library-controls:first-child { width: 100%; margin-left: 0; }
+.library-level { flex: 1; min-width: 0; max-width: 200px; }
 .library-level select { appearance: none; width: 100%; min-height: 44px; padding: 8px 36px 8px 12px; border: 1px solid #c6b7a9; border-radius: 6px; color: #493022; background: #f8f8f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23493022' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; font-size: 12px; }
 .empty-state p { margin: 0; padding: 0 14px; color: #6b5342; text-align: center; font-size: 12px; }
 .filter-group { flex: 1; min-width: 0; }
-.filter-label { display: block; margin-bottom: 10px; color: #6b5342; font-size: 11px; font-weight: 600; }
+.filter-label { display: block; margin-bottom: 8px; color: #6b5342; font-size: 11px; font-weight: 600; line-height: 1.4; }
 .focus-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .focus-filter {
   min-height: 44px;
@@ -175,7 +178,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .section-heading h2 { margin: 0; font: 400 clamp(36px, 4vw, 54px)/1.05 "DM Serif Display", Georgia, serif; letter-spacing: -1.5px; }
 .library-heading > .button { margin-bottom: 5px; }
 .library-toolbar { padding: 0 0 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid #d0c4b8; }
-.library-toolbar > span { margin-left: auto; color: #6b5342; font-size: 10px; font-weight: 600; letter-spacing: 1px; white-space: nowrap; }
+#video-count { min-height: 44px; flex-shrink: 0; margin-left: auto; display: flex; align-items: center; color: #6b5342; font-size: 10px; font-weight: 600; line-height: 1.4; letter-spacing: 1px; white-space: nowrap; }
 .video-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .video-card { min-width: 0; overflow: hidden; background: #f8f8f2; }
 .video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #342219; }
@@ -214,7 +217,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 @media (max-width: 900px) {
   .category-home { grid-template-columns: 1fr; gap: 24px; }
-  .shuffle-hero--compact { width: 100%; max-width: 480px; justify-self: end; }
+  .shuffle-hero--compact { width: 100%; }
   .topbar { padding: 12px 5%; flex-wrap: wrap; gap: 4px 24px; }
   .section { padding: 70px 5%; }
   .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -231,6 +234,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .shuffle-details { min-height: 320px; }
   .shuffle-details h1 { font-size: 26px; }
   .shuffle-hero--compact .shuffle-details { min-height: 0; }
+  .shuffle-hero--compact .shuffle-pick { grid-template-columns: minmax(90px, .7fr) minmax(0, 1fr); gap: 12px; }
   .section { padding: 60px 6%; }
   .section-heading { align-items: flex-end; gap: 15px; margin-bottom: 28px; }
   .category-home.section { padding-block: 36px; }

@@ -98,7 +98,10 @@ const levelControl = document.createElement('label')
 levelControl.className = 'library-level'
 levelControl.htmlFor = 'library-level'
 levelControl.innerHTML = `<span class="filter-label">Filter by level</span><select id="library-level" aria-controls="video-list"><option value="">All levels</option>${levels.map((level) => `<option>${level}</option>`).join('')}</select>`
-libraryToolbar.insertBefore(levelControl, get('#video-count'))
+const libraryControls = document.createElement('div')
+libraryControls.className = 'library-controls'
+libraryToolbar.append(libraryControls)
+libraryControls.append(levelControl, get('#video-count'))
 const libraryLevelSelect = get<HTMLSelectElement>('#library-level')
 const focusFilters = document.querySelector<HTMLDivElement>('#focus-filters')
 const shuffleSection = document.querySelector<HTMLElement>('#shuffle-section')
