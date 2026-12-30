@@ -34,6 +34,11 @@ test('validates section-specific focuses while accepting legacy saved warmups', 
   assert.equal(isVideo({ ...video, section: undefined }), false)
   assert.equal(isVideo({ ...video, focus: 'Left hand', section: undefined }), true)
   assert.equal(isVideo({ ...video, focus: 'Left hand', section: 'Getting Started' }), false)
+  assert.equal(isVideo({ ...video, focus: 'Scales', section: 'Scales & Chords' }), true)
+  assert.equal(isVideo({ ...video, focus: 'Chord progressions', section: 'Scales & Chords' }), true)
+  assert.equal(isVideo({ ...video, focus: 'Scales', section: 'Warmup' }), false)
+  assert.equal(isVideo({ ...video, focus: 'Left hand', section: 'Scales & Chords' }), false)
+  assert.equal(isVideo({ ...video, focus: 'Chords', section: undefined }), false)
 })
 
 test('validates optional level and runtime metadata without dropping legacy videos', () => {
@@ -82,23 +87,23 @@ test('shuffle strictly matches the chosen level and avoids the previous normaliz
   assert.equal(pickShuffleVideo(videos, null, null), unrated)
 })
 
-test('ships ten distinct lessons per section and preserves the warmup collection', () => {
+test('ships distinct lessons for all three sections and preserves the existing collections', () => {
   const videos = JSON.parse(readFileSync(new URL('../src/videos.json', import.meta.url), 'utf8')) as unknown[]
   assert.ok(videos.every(isVideo))
-  assert.equal(videos.length, 20)
+  assert.equal(videos.length, 40)
   assert.equal(new Set(videos.map((video) => youtubeUrl(video.url))).size, videos.length)
-  for (const section of ['Getting Started', 'Warmup'] as const) {
+  for (const section of ['Getting Started', 'Warmup', 'Scales & Chords'] as const) {
     const lessons = videos.filter((video) => getVideoSection(video) === section)
-    assert.equal(lessons.length, 10)
+    assert.equal(lessons.length, section === 'Scales & Chords' ? 20 : 10)
     assert.ok(lessons.every((video) => video.note.trim()))
     assert.deepEqual(new Set(lessons.map((video) => video.focus)), new Set(sectionFocuses[section]))
   }
 })
 
-test('beginner lessons include reviewable metadata and selection sources', () => {
+test('beginner and scales/chords lessons include reviewable metadata and selection sources', () => {
   const videos = JSON.parse(readFileSync(new URL('../src/videos.json', import.meta.url), 'utf8')) as Record<string, unknown>[]
-  const lessons = videos.filter((video) => video.section === 'Getting Started')
-  assert.equal(lessons.length, 10)
+  const lessons = videos.filter((video) => video.section === 'Getting Started' || video.section === 'Scales & Chords')
+  assert.equal(lessons.length, 30)
   for (const video of lessons) {
     const metadataSource = new URL(String(video.metadataSource))
     assert.equal(metadataSource.origin, 'https://www.youtube.com')

@@ -34,7 +34,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .brand { min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; line-height: 1; }
 .brand-mark { font: 42px/.7 "DM Serif Display", serif; }
 .brand-mark span { color: #d39a71; }
-.topbar nav { display: flex; align-items: center; gap: 24px; color: #c7bdb5; font-size: 14px; font-weight: 500; }
+.topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; color: #c7bdb5; font-size: 14px; font-weight: 500; }
 .topbar nav a { min-height: 44px; display: inline-flex; align-items: center; border-bottom: 2px solid transparent; }
 .topbar nav a[aria-current="page"] { color: #f5f4ed; border-bottom-color: #d5a07a; }
 .topbar nav a:hover, .text-link:hover { color: #d9a178; }
@@ -191,7 +191,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 #storage-warning { position: fixed; right: 15px; bottom: 15px; z-index: 5; max-width: 350px; padding: 15px; color: white; background: #522f24; font-size: 12px; }
 
 @media (max-width: 900px) {
-  .topbar { padding: 0 5%; }
+  .topbar { padding: 12px 5%; flex-wrap: wrap; gap: 4px 24px; }
   .section { padding: 70px 5%; }
   .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
