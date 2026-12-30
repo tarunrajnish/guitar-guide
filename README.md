@@ -37,6 +37,47 @@ self-hosting remain separate work requiring a review of external resources.
 
 ## Video collection
 
+### Creator discovery and diversity
+
+[`src/creators.json`](src/creators.json) is the reviewable discovery directory for
+future lesson selection. It currently contains twenty creator candidates and six
+follow-up leads across rock/metal, blues, jazz/fusion, acoustic/fingerstyle,
+country/bluegrass, Americana/songwriting, and general guitar education.
+
+Ben Eller is the user-supplied seed. Public discovery paths include the Woodshed
+mentor roster, Guthrie Trapp's courses with Brett Papa, and Chris Buck's
+collaborations with Paul Davids. Paul Davids' published interviews add Ariel Posen
+and Madison Cunningham. Independent jazz, fingerstyle, and beginner educators
+broaden coverage beyond that connected group.
+
+Each entry records its sources, editorial genre lanes, research focus, channel
+provenance, and discovery relationship. A shared roster establishes a discovery
+lead; it does not imply a personal recommendation or a direct collaboration.
+Fifteen channels are linked by creator sites, two are identified by public
+oEmbed metadata from creator-published video references, and Ben Eller's channel
+is user-provided. Two personal channel references remain unresolved: Chris Buck
+and Madison Cunningham. Madison is specifically an educational guest lead;
+her official-site video resolves to a VEVO publisher.
+
+For each new collection, seek several independent creators and relevant genres.
+Compare creator and publisher concentration before finalizing the selection,
+including guest artists who appear on the same publishing channel. Record why
+any concentration is necessary for the topic. Existing publishers remain useful
+sources; their available catalogs should not determine the whole selection.
+This is an editorial practice, with no automated ranking or fixed quota.
+
+The directory was researched on 2026-12-30 using public creator websites,
+collaborations, workshop rosters, and limited oEmbed metadata. No personalized
+YouTube recommendations, watch pages, transcripts, or videos were scraped.
+Individual lessons, popularity, and instructional quality remain unreviewed.
+Unverified references stay explicit; the inspected Tommy Emmanuel homepage was
+excluded from evidence because it contained unrelated gambling links.
+
+The current forty-video catalog and the website UI remain unchanged. This first
+directory is a research source in the repository, not a new website section.
+
+### Current lessons
+
 `src/videos.json` is the reviewable catalog used by the app. Each entry has a section, title, creator, direct YouTube URL, focus, practice note, and verification details. Getting Started and Warmup have ten videos each; Scales & Chords has twenty. Home and shuffle include all sections; each section page shows only its own videos.
 
 Titles and creators were checked against YouTube's public oEmbed metadata on 2026-12-28. Beginner focus labels and notes are based on the creators' published beginner-course pages, linked in each entry's `selectionSource`. These lessons have not been independently watched and reviewed for instructional quality. Individual-video popularity has not been verified. The catalog distinguishes reported website or publisher reach from video-specific evidence in `popularityEvidence`; the selection is not a most-viewed ranking.

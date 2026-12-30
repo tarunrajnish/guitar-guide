@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "researchedAt": "2026-12-30",
+  "purpose": "A sourced discovery directory for future guitar lesson curation. Inclusion is a research lead, not an endorsement or a reviewed lesson.",
+  "seedCreatorIds": ["ben-eller"],
+  "method": "Follow public creator collaborations and curated workshop rosters, then add independent genre-specific educators. YouTube recommendation feeds were not collected.",
+  "limitations": [
+    "Genre labels are editorial discovery lanes, not exhaustive classifications.",
+    "A shared event roster does not establish a direct collaboration, a personal recommendation, or attendance in the same year.",
+    "Creator-site links establish channel references; they do not independently verify current channel activity, popularity, or teaching quality.",
+    "Guest appearances and performer channels need lesson-specific review before inclusion in the video catalog.",
+    "Missing channel references remain null. Channels are not guessed from names.",
+    "The current forty lessons remain unchanged; this directory is not yet rendered by the website."
+  ],
+  "creators": [
+    {
+      "id": "ben-eller",
+      "name": "Ben Eller",
+      "websiteUrl": null,
+      "channelUrl": "https://www.youtube.com/@BenEller",
+      "channelEvidence": {
+        "status": "user-provided",
+        "sourceUrl": "https://www.youtube.com/@BenEller/featured",
+        "note": "The user supplied this seed. The channel page was not scraped or independently inspected."
+      },
+      "genres": ["Rock / metal"],
+      "researchFocus": "Technique lessons are a candidate search lane; individual videos still need review.",
+      "sources": ["https://www.woodshedguitarexperience.com/"],
+      "discoveredVia": {
+        "fromCreatorId": null,
+        "kind": "user-seed",
+        "sourceUrl": "https://www.youtube.com/@BenEller/featured",
+        "evidence": "User-selected starting channel; Woodshed separately lists Ben among its past mentors."
+      }
+    },
+    {
+      "id": "andy-wood",
+      "name": "Andy Wood",
+      "websiteUrl": "https://www.andywoodmusic.com/",
+      "channelUrl": "https://www.youtube.com/@andywoodmusic",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.andywoodmusic.com/",
+        "note": "The homepage links this channel and describes livestreams and video content."
+      },
+      "genres": ["Country / bluegrass", "Rock / metal", "Jazz / fusion"],
+      "researchFocus": "Genre-crossing technique and masterclasses; his biography describes country, bluegrass, rock, and fusion influences.",
+      "sources": ["https://www.andywoodmusic.com/about", "https://www.woodshedguitarexperience.com/"],
+      "discoveredVia": {
+        "fromCreatorId": "ben-eller",
+        "kind": "shared-event-roster",
+        "sourceUrl": "https://www.woodshedguitarexperience.com/",
+        "evidence": "Andy hosts Woodshed; Ben appears in its past-mentor list. This does not establish a direct endorsement by Ben."
+      }
+    },
+    {
+      "id": "paul-gilbert",
+      "name": "Paul Gilbert",
+      "websiteUrl": "https://www.paulgilbert.com/",
+      "channelUrl": "https://www.youtube.com/user/paulvsgodzilla",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.paulgilbert.com/",
+        "note": "The official site's HTML links this legacy channel URL."
+      },
+      "genres": ["Rock / metal"],
+      "researchFocus": "Rock technique is an editorial search lane; confirm which channel videos are instructional.",
+      "sources": ["https://www.paulgilbert.com/", "https://www.woodshedguitarexperience.com/"],
+      "discoveredVia": {
+        "fromCreatorId": "andy-wood",
+        "kind": "curated-event-roster",
+        "sourceUrl": "https://www.woodshedguitarexperience.com/",
+        "evidence": "Andy's retreat lists Paul as a past mentor; the roster establishes a teaching-related discovery lead."
+      }
+    },
+    {
+      "id": "martin-miller",
+      "name": "Martin Miller",
+      "websiteUrl": "https://www.martinmillerguitar.com/",
+      "channelUrl": "https://www.youtube.com/@MartinMillerGuitar",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.martinmillerguitar.com/",
+        "note": "The official site's social links and Watch More button point to this channel."
+      },
+      "genres": ["Rock / metal", "Jazz / fusion", "Blues"],
+      "researchFocus": "Modern rock soloing and fusion; the site offers guitar lessons and a modern rock soloing book.",
+      "sources": ["https://www.martinmillerguitar.com/", "https://www.woodshedguitarexperience.com/"],
+      "discoveredVia": {
+        "fromCreatorId": "andy-wood",
+        "kind": "curated-event-roster",
+        "sourceUrl": "https://www.woodshedguitarexperience.com/",
+        "evidence": "Martin appears in the retreat's past-mentor list."
+      }
+    },
+    {
+      "id": "chris-buck",
+      "name": "Chris Buck",
+      "websiteUrl": "https://www.chrisbuckguitar.com/",
+      "channelUrl": null,
+      "channelEvidence": {
+        "status": "pending",
+        "sourceUrl": "https://www.chrisbuckguitar.com/",
+        "note": "Friday Fretworks and instructional products are documented. A personal channel URL was not established from the inspected sources."
+      },
+      "genres": ["Blues", "Rock / metal"],
+      "researchFocus": "Melodic phrasing, vibrato, bending, and expressive lead playing, as described by his courses.",
+      "sources": ["https://www.chrisbuckguitar.com/", "https://www.woodshedguitarexperience.com/"],
+      "discoveredVia": {
+        "fromCreatorId": "andy-wood",
+        "kind": "curated-event-roster",
+        "sourceUrl": "https://www.woodshedguitarexperience.com/",
+        "evidence": "The retreat names Chris as a 2027 mentor and identifies Friday Fretworks. This is an announced roster, not a completed event."
+      }
+    },
+    {
+      "id": "guthrie-trapp",
+      "name": "Guthrie Trapp",
+      "websiteUrl": "https://www.guthrietrapp.com/",
+      "channelUrl": "https://www.youtube.com/channel/UCeImguVin8kYI34RT9UAm3g",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://guthrietrapp.wpengine.com/",
+        "note": "The official www domain redirects here; its Subscribe link identifies the channel."
+      },
+      "genres": ["Country / bluegrass", "Blues"],
+      "researchFocus": "Nashville country guitar and fretboard concepts; the site links teaching resources and a course with Brett Papa.",
+      "sources": ["https://guthrietrapp.wpengine.com/", "https://guthrietrapp.wpengine.com/about/"],
+      "discoveredVia": {
+        "fromCreatorId": "andy-wood",
+        "kind": "curated-event-roster",
+        "sourceUrl": "https://www.woodshedguitarexperience.com/",
+        "evidence": "Guthrie appears in the retreat's past-mentor list."
+      }
+    },
+    {
+      "id": "trey-hensley",
+      "name": "Trey Hensley",
+      "websiteUrl": "https://www.treyhensley.com/",
+      "channelUrl": "https://www.youtube.com/@TreyAHensley",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.treyhensley.com/",
+        "note": "The official site's More Videos link identifies this channel."
+      },
+      "genres": ["Country / bluegrass", "Acoustic / fingerstyle", "Blues"],
+      "researchFocus": "Bluegrass and acoustic playing. Separate performance videos from instructional material before selecting lessons.",
+      "sources": ["https://www.treyhensley.com/", "https://www.woodshedguitarexperience.com/"],
+      "discoveredVia": {
+        "fromCreatorId": "andy-wood",
+        "kind": "curated-event-roster",
+        "sourceUrl": "https://www.woodshedguitarexperience.com/",
+        "evidence": "Trey appears in the retreat's past-mentor list."
+      }
+    },
+    {
+      "id": "paul-davids",
+      "name": "Paul Davids",
+      "websiteUrl": "https://pauldavidsguitar.com/",
+      "channelUrl": "https://www.youtube.com/pauldavids",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://pauldavidsguitar.com/",
+        "note": "The official site links this channel."
+      },
+      "genres": ["Acoustic / fingerstyle", "Blues", "General guitar"],
+      "researchFocus": "Acoustic technique, chords, and fretboard concepts; use the course descriptions and public interviews as lesson-discovery leads.",
+      "sources": ["https://pauldavidsguitar.com/", "https://www.chrisbuckguitar.com/product/improv-solo-paul-davids-tab-video-pack/"],
+      "discoveredVia": {
+        "fromCreatorId": "chris-buck",
+        "kind": "collaboration",
+        "sourceUrl": "https://www.chrisbuckguitar.com/",
+        "evidence": "Chris's site documents solos from Paul Davids' Metal and Improv videos and links a corresponding tab/video product."
+      }
+    },
+    {
+      "id": "ariel-posen",
+      "name": "Ariel Posen",
+      "websiteUrl": "https://www.arielposen.com/",
+      "channelUrl": "https://www.youtube.com/arielposen",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.arielposen.com/",
+        "note": "The official site links youtube.com/arielposen using HTTP; this reference uses HTTPS."
+      },
+      "genres": ["Americana / songwriting", "Blues"],
+      "researchFocus": "Rhythm, phrasing, triads, and playing chord changes; Paul Davids' published studio conversation covers these topics.",
+      "sources": ["https://www.arielposen.com/", "https://pauldavidsguitar.com/blog/stop-noodling-start-playing-with-intention-ft-ariel-posen/"],
+      "discoveredVia": {
+        "fromCreatorId": "paul-davids",
+        "kind": "collaboration",
+        "sourceUrl": "https://pauldavidsguitar.com/blog/stop-noodling-start-playing-with-intention-ft-ariel-posen/",
+        "evidence": "Paul documents their studio conversation and links a triads video they made together."
+      }
+    },
+    {
+      "id": "madison-cunningham",
+      "name": "Madison Cunningham",
+      "websiteUrl": "https://www.madisoncunningham.com/",
+      "channelUrl": null,
+      "channelEvidence": {
+        "status": "guest-publisher-only",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D7Z6Q2IDalFk&format=json",
+        "note": "An official-site video resolves to a VEVO publisher, not a confirmed personal lesson channel. Use the sourced Paul Davids appearance as a guest lead."
+      },
+      "genres": ["Americana / songwriting", "Acoustic / fingerstyle"],
+      "researchFocus": "Open tunings, hybrid picking, accompaniment, and songwriting; these are documented topics of her educational guest appearance.",
+      "sources": ["https://www.madisoncunningham.com/", "https://pauldavidsguitar.com/blog/madison-cunningham-open-tunings-fingerpicking-writing-songs-that-surprise/"],
+      "discoveredVia": {
+        "fromCreatorId": "paul-davids",
+        "kind": "collaboration",
+        "sourceUrl": "https://pauldavidsguitar.com/blog/madison-cunningham-open-tunings-fingerpicking-writing-songs-that-surprise/",
+        "evidence": "Paul documents her studio visit and demonstrations of open tunings and hybrid picking. This is a guest lead, not a reviewed instructional channel."
+      }
+    },
+    {
+      "id": "brett-papa",
+      "name": "Brett Papa",
+      "websiteUrl": "https://www.brettpapa.com/",
+      "channelUrl": "https://www.youtube.com/@BrettPapa",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.brettpapa.com/",
+        "note": "The site links free YouTube lessons and interviews at this handle."
+      },
+      "genres": ["Blues", "Rock / metal", "General guitar"],
+      "researchFocus": "Fretboard foundations and guest-artist instruction; keep each featured artist distinct from the publishing channel.",
+      "sources": ["https://www.brettpapa.com/", "https://guthrietrapp.wpengine.com/"],
+      "discoveredVia": {
+        "fromCreatorId": "guthrie-trapp",
+        "kind": "course-collaboration",
+        "sourceUrl": "https://guthrietrapp.wpengine.com/",
+        "evidence": "Guthrie's site links a course hosted by Brett Papa; Brett's homepage also lists the Guthrie Trapp course."
+      }
+    },
+    {
+      "id": "tim-pierce",
+      "name": "Tim Pierce",
+      "websiteUrl": "https://www.timpierce.com/",
+      "channelUrl": "https://www.youtube.com/user/timpierceguitar",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.timpierce.com/",
+        "note": "The official site's HTML links this legacy channel URL."
+      },
+      "genres": ["General guitar", "Rock / metal"],
+      "researchFocus": "Session-guitar approaches, masterclasses, and song-context playing. The site describes his lesson library and recording work.",
+      "sources": ["https://www.timpierce.com/", "https://www.brettpapa.com/"],
+      "discoveredVia": {
+        "fromCreatorId": "brett-papa",
+        "kind": "course-collaboration",
+        "sourceUrl": "https://www.brettpapa.com/",
+        "evidence": "Brett explicitly lists Tim's courses in his library and links a Tim Pierce course."
+      }
+    },
+    {
+      "id": "jens-larsen",
+      "name": "Jens Larsen",
+      "websiteUrl": "https://jenslarsen.nl/",
+      "channelUrl": "https://www.youtube.com/@jenslarsen",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://jenslarsen.nl/",
+        "note": "The official site's HTML links this handle with a subscription query."
+      },
+      "genres": ["Jazz / fusion", "Blues"],
+      "researchFocus": "Jazz improvisation, comping, chord voicings, and jazz blues; the site provides public lessons and study guides.",
+      "sources": ["https://jenslarsen.nl/"],
+      "discoveredVia": {
+        "fromCreatorId": null,
+        "kind": "independent-genre-expansion",
+        "sourceUrl": "https://jenslarsen.nl/",
+        "evidence": "Independent jazz-education starting point; no connection to Ben Eller is asserted."
+      }
+    },
+    {
+      "id": "tom-quayle",
+      "name": "Tom Quayle",
+      "websiteUrl": "https://www.tomquayle.co.uk/",
+      "channelUrl": "https://www.youtube.com/tq105",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.tomquayle.co.uk/",
+        "note": "The official site's HTML links this channel URL."
+      },
+      "genres": ["Jazz / fusion"],
+      "researchFocus": "Legato, fusion harmony, and technique, matching the lesson catalog's descriptions.",
+      "sources": ["https://www.tomquayle.co.uk/"],
+      "discoveredVia": {
+        "fromCreatorId": null,
+        "kind": "independent-genre-expansion",
+        "sourceUrl": "https://www.tomquayle.co.uk/",
+        "evidence": "Independent fusion-education starting point; a collaboration with another directory member has not been established."
+      }
+    },
+    {
+      "id": "rotem-sivan",
+      "name": "Rotem Sivan",
+      "websiteUrl": "https://www.rotemsivan.com/",
+      "channelUrl": "https://www.youtube.com/@RotemSivanGuitar",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.rotemsivan.com/",
+        "note": "The official site's HTML links this channel."
+      },
+      "genres": ["Jazz / fusion"],
+      "researchFocus": "Jazz playing is a discovery lane supported by his official biography. Check the channel for suitable instruction before selecting lessons.",
+      "sources": ["https://www.rotemsivan.com/"],
+      "discoveredVia": {
+        "fromCreatorId": null,
+        "kind": "independent-genre-expansion",
+        "sourceUrl": "https://www.rotemsivan.com/",
+        "evidence": "Independent jazz starting point; the source identifies him as a jazz guitarist and composer."
+      }
+    },
+    {
+      "id": "david-hamburger",
+      "name": "David Hamburger / Fretboard Confidential",
+      "websiteUrl": "https://davidhamburger.com/",
+      "channelUrl": "https://www.youtube.com/@FretboardConfidential",
+      "channelEvidence": {
+        "status": "oembed-author",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D8FL7Nxz1dZI&format=json",
+        "note": "A video embedded on his own site resolves to Fretboard Confidential in public oEmbed metadata."
+      },
+      "genres": ["Acoustic / fingerstyle", "Blues"],
+      "researchFocus": "Thumb independence, fingerstyle blues, repertoire, and chord vocabulary; these topics are described by The Fingerstyle Five.",
+      "sources": ["https://davidhamburger.com/", "https://www.fretboardconfidential.com/"],
+      "discoveredVia": {
+        "fromCreatorId": null,
+        "kind": "independent-genre-expansion",
+        "sourceUrl": "https://www.fretboardconfidential.com/",
+        "evidence": "Independent fingerstyle-blues teaching source."
+      }
+    },
+    {
+      "id": "gareth-evans",
+      "name": "Gareth Evans / Goliath Guitar Tutorials",
+      "websiteUrl": "https://www.goliathguitartutorials.com/",
+      "channelUrl": "https://www.youtube.com/@GarethEvansYT",
+      "channelEvidence": {
+        "status": "oembed-author",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DHOlnceOuUPc&format=json",
+        "note": "The public Silent Night lesson page identifies this video; oEmbed names Gareth Evans and this channel."
+      },
+      "genres": ["Acoustic / fingerstyle"],
+      "researchFocus": "Solo fingerstyle arrangements and singer-songwriter accompaniment. Public page metadata was read without signing in or downloading lesson materials.",
+      "sources": ["https://www.goliathguitartutorials.com/", "https://www.goliathguitartutorials.com/lessons/silent-night-extra"],
+      "discoveredVia": {
+        "fromCreatorId": null,
+        "kind": "independent-genre-expansion",
+        "sourceUrl": "https://www.goliathguitartutorials.com/",
+        "evidence": "Independent acoustic/fingerstyle teaching source."
+      }
+    },
+    {
+      "id": "marty-schwartz",
+      "name": "Marty Schwartz / Marty Music",
+      "websiteUrl": "https://www.martymusic.com/",
+      "channelUrl": "https://www.youtube.com/martymusic",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.martymusic.com/",
+        "note": "The official site directly links its free YouTube lessons."
+      },
+      "genres": ["General guitar"],
+      "researchFocus": "First-time electric guitar, intermediate foundations, songs, and introductory soloing, as described on the site.",
+      "sources": ["https://www.martymusic.com/"],
+      "discoveredVia": {
+        "fromCreatorId": null,
+        "kind": "independent-genre-expansion",
+        "sourceUrl": "https://www.martymusic.com/",
+        "evidence": "Independent beginner-friendly teaching source."
+      }
+    },
+    {
+      "id": "brian-activemelody",
+      "name": "Brian / ActiveMelody",
+      "websiteUrl": "https://www.activemelody.com/",
+      "channelUrl": "https://www.youtube.com/user/activemelody",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.activemelody.com/",
+        "note": "The site's footer links this legacy channel URL. The inspected About page identifies the teacher as Brian."
+      },
+      "genres": ["Blues"],
+      "researchFocus": "Blues improvisation, pentatonic ideas, chord progressions, and combining rhythm with lead.",
+      "sources": ["https://www.activemelody.com/", "https://www.activemelody.com/active-melody-teaches-how-to-play-guitar/"],
+      "discoveredVia": {
+        "fromCreatorId": null,
+        "kind": "independent-genre-expansion",
+        "sourceUrl": "https://www.activemelody.com/",
+        "evidence": "Independent blues-education source with public weekly lessons."
+      }
+    },
+    {
+      "id": "eric-haugen",
+      "name": "Eric Haugen",
+      "websiteUrl": "https://www.erichaugenguitar.com/",
+      "channelUrl": "https://www.youtube.com/user/ebhaugen",
+      "channelEvidence": {
+        "status": "creator-site-link",
+        "sourceUrl": "https://www.erichaugenguitar.com/",
+        "note": "The site's HTML links this channel and public video embeds."
+      },
+      "genres": ["General guitar"],
+      "researchFocus": "Public guitar lessons with supplemental materials. More specific genre and lesson-fit labels need review.",
+      "sources": ["https://www.erichaugenguitar.com/"],
+      "discoveredVia": {
+        "fromCreatorId": null,
+        "kind": "independent-genre-expansion",
+        "sourceUrl": "https://www.erichaugenguitar.com/",
+        "evidence": "Independent educator source; no recommendation relationship is inferred."
+      }
+    }
+  ],
+  "frontier": [
+    {
+      "name": "Brent Mason",
+      "sourceUrl": "https://www.brentmason.com/",
+      "discoveredFromCreatorId": "andy-wood",
+      "discoverySourceUrl": "https://www.woodshedguitarexperience.com/",
+      "nextCheck": "Find a sourced personal channel or an instructional guest video. The official-site Fender Signature Sessions video is published by Fender, not Brent."
+    },
+    {
+      "name": "Dweezil Zappa",
+      "sourceUrl": "https://pauldavidsguitar.com/blog/dweezil-zappa-pentatonic-scale-will-blow-your-mind/",
+      "discoveredFromCreatorId": "paul-davids",
+      "discoverySourceUrl": "https://pauldavidsguitar.com/blog/dweezil-zappa-pentatonic-scale-will-blow-your-mind/",
+      "nextCheck": "Review the documented pentatonic guest session and establish a personal channel reference separately."
+    },
+    {
+      "name": "Tommy Emmanuel",
+      "sourceUrl": "https://www.treyhensley.com/",
+      "discoveredFromCreatorId": "trey-hensley",
+      "discoverySourceUrl": "https://www.treyhensley.com/",
+      "nextCheck": "Use an independently verified instructional source. The inspected artist homepage contained unrelated gambling links and was excluded from directory evidence."
+    },
+    {
+      "name": "Kirk Fletcher",
+      "sourceUrl": "https://www.brettpapa.com/",
+      "discoveredFromCreatorId": "brett-papa",
+      "discoverySourceUrl": "https://www.brettpapa.com/",
+      "nextCheck": "Follow the documented guest course and verify the creator's own channel and free lesson availability."
+    },
+    {
+      "name": "Greg Koch",
+      "sourceUrl": "https://www.brettpapa.com/",
+      "discoveredFromCreatorId": "brett-papa",
+      "discoverySourceUrl": "https://www.brettpapa.com/",
+      "nextCheck": "Follow the documented Sonic Savagery course; independently verify the channel before adding a directory entry."
+    },
+    {
+      "name": "Mark Lettieri",
+      "sourceUrl": "https://www.brettpapa.com/",
+      "discoveredFromCreatorId": "brett-papa",
+      "discoverySourceUrl": "https://www.brettpapa.com/",
+      "nextCheck": "Follow the documented guest course to broaden funk/fusion coverage and verify a personal channel."
+    }
+  ]
+}
