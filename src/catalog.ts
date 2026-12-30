@@ -1,9 +1,10 @@
 export const sectionFocuses = {
   'Getting Started': ['First lesson', 'Guitar basics', 'First chords', 'First songs'],
   Warmup: ['Left hand', 'Right hand', 'Synchronization', 'Rhythm & technique'],
+  'Scales & Chords': ['Scales', 'Scale practice', 'Chords', 'Chord progressions'],
 } as const
 export type Section = keyof typeof sectionFocuses
-export const focuses = [...sectionFocuses['Getting Started'], ...sectionFocuses.Warmup] as const
+export const focuses = [...sectionFocuses['Getting Started'], ...sectionFocuses.Warmup, ...sectionFocuses['Scales & Chords']] as const
 export type Focus = typeof focuses[number]
 export const levels = ['Beginner', 'Intermediate', 'Advanced'] as const
 export type Level = typeof levels[number]
@@ -79,6 +80,6 @@ export function isVideo(value: unknown): value is Video {
       || typeof video.durationSeconds === 'number' && Number.isSafeInteger(video.durationSeconds) && video.durationSeconds > 0)
     && (video.section === undefined
       ? sectionFocuses.Warmup.some((focus) => focus === video.focus)
-      : (video.section === 'Getting Started' || video.section === 'Warmup')
+      : (video.section === 'Getting Started' || video.section === 'Warmup' || video.section === 'Scales & Chords')
         && sectionFocuses[video.section].some((focus) => focus === video.focus))
 }
