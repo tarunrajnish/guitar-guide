@@ -71,11 +71,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .shuffle-backdrop { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
 .shuffle-backdrop::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, #1a120edb, #1a120e8c 50%, #1a120ebd); }
 .shuffle-backdrop img { width: 100%; height: 100%; display: block; object-fit: cover; filter: blur(18px) brightness(.62) saturate(.85); transform: scale(1.08); }
-.shuffle-teaser { position: relative; z-index: 1; max-width: 720px; text-align: center; }
+.shuffle-teaser { position: relative; z-index: 1; max-width: min(720px, 100%); text-align: center; }
 .shuffle-teaser h1 { margin: 13px 0 8px; font: 400 clamp(32px, 4.5vw, 56px)/1.08 "DM Serif Display", Georgia, serif; }
 .shuffle-teaser p { margin: 0 0 24px; color: #c7bdb5; font-size: 14px; }
 .shuffle-button {
-  min-width: 250px;
+  min-width: min(250px, 100%);
   min-height: 76px;
   padding: 18px 24px;
   display: inline-flex;
@@ -104,35 +104,40 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .category-home {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
-  align-items: stretch;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
   color: #f5f4ed;
   background: #1a120e;
 }
-.category-home.section { padding-block: 48px; }
+.category-home.section { padding-block: 40px; }
 .guide-title {
-  margin-bottom: 32px;
+  margin-bottom: 20px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 22px;
 }
-.guide-title h1 { margin: 0; font: 400 clamp(42px, 5vw, 68px)/1 "DM Serif Display", Georgia, serif; letter-spacing: -1.5px; }
-.guide-title p { margin: 0 0 4px; display: flex; gap: 8px; color: #c7bdb5; font-size: 9px; letter-spacing: 1.3px; }
+.guide-title h1 { margin: 0; font: 400 clamp(40px, 4vw, 58px)/1.08 "DM Serif Display", Georgia, serif; letter-spacing: -1px; }
+.guide-title p { margin: 0; display: flex; flex-wrap: wrap; gap: 10px 16px; color: #c7bdb5; font-size: 9px; line-height: 1.5; letter-spacing: 1.3px; }
 .guide-title p strong { color: #d5a07a; font-weight: 700; }
-.guide-title p span { margin-left: 10px; }
-.collection-intro { max-width: 720px; margin: -8px 0 0; color: #c7bdb5; font-size: 15px; line-height: 1.7; }
-.shuffle-hero--compact { min-height: 260px; margin: 0; padding: 24px; gap: 24px; border: 1px solid #493022; border-radius: 12px; background: radial-gradient(ellipse at 30% 90%, #49302280, transparent 70%), #211710; }
-.shuffle-hero--compact .shuffle-toolbar { width: 100%; flex-direction: row; align-items: flex-end; gap: 10px; }
-.shuffle-hero--compact .shuffle-toolbar > div { flex: 1; min-width: 0; }
-.shuffle-hero--compact .shuffle-toolbar label { display: block; margin-bottom: 6px; }
-.shuffle-hero--compact .shuffle-toolbar select { width: 100%; padding-left: 10px; font-size: 12px; }
-.shuffle-hero--compact .shuffle-button { min-width: 0; min-height: 44px; padding: 10px 12px; gap: 7px; border-radius: 6px; font-size: 12px; }
+.collection-intro { max-width: 48ch; margin: 0; color: #c7bdb5; font-size: 14px; line-height: 1.8; }
+.shuffle-hero--compact { min-height: 0; margin: 0; padding: 0; gap: 0; border: 1px solid #493022; border-radius: 10px; background: #211710; box-shadow: 0 12px 32px #0002; }
+.shuffle-card-heading { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #493022; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; color: #d5a07a; }
+.shuffle-card-hint { color: #b6a598; font-size: 10px; font-weight: 400; letter-spacing: 0; }
+.shuffle-hero--compact .shuffle-content { position: relative; isolation: isolate; min-height: 194px; padding: 22px; overflow: hidden; background: radial-gradient(ellipse at 85% 80%, #68442b55, transparent 60%), repeating-linear-gradient(0deg, transparent 0 30px, #d5a07a0b 30px 31px), #211710; }
+.shuffle-hero--compact .shuffle-backdrop img { filter: blur(7px) brightness(.45) saturate(.7); }
+.shuffle-hero--compact .shuffle-backdrop::after { background: linear-gradient(90deg, #211710ee, #21171099); }
+.shuffle-hero--compact .shuffle-toolbar { width: 100%; padding: 12px 16px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #493022; background: #1a120e; }
+.shuffle-hero--compact .shuffle-toolbar > div { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.shuffle-hero--compact .shuffle-toolbar label { flex-shrink: 0; color: #b6a598; font-size: 10px; }
+.shuffle-hero--compact .shuffle-toolbar select { width: 156px; min-width: 0; min-height: 44px; padding-left: 10px; border-color: #493022; background-color: transparent; font-size: 12px; }
+.shuffle-hero--compact .shuffle-button { min-width: 0; min-height: 44px; padding: 10px 16px; gap: 8px; border-radius: 5px; font-size: 12px; }
 .shuffle-hero--compact .shuffle-button svg { width: 18px; height: 18px; }
-.shuffle-hero--compact .shuffle-teaser h2 { margin: 0 0 8px; font: 400 26px/1.15 "DM Serif Display", Georgia, serif; }
+.shuffle-hero--compact .shuffle-teaser { width: 100%; text-align: left; }
+.shuffle-hero--compact .shuffle-teaser h2 { margin: 0 0 8px; font: 400 28px/1.15 "DM Serif Display", Georgia, serif; }
 .shuffle-hero--compact .shuffle-teaser p { margin: 0; font-size: 12px; }
-.shuffle-hero--compact .shuffle-pick { grid-template-columns: minmax(120px, .85fr) minmax(0, 1fr); align-items: center; gap: 18px; }
+.shuffle-hero--compact .shuffle-pick { grid-template-columns: minmax(100px, .9fr) minmax(0, 1.1fr); align-items: center; gap: 18px; }
 .shuffle-hero--compact .shuffle-thumb { border-radius: 6px; }
 .shuffle-hero--compact .shuffle-details { min-height: 0; padding: 0; }
 .shuffle-hero--compact .shuffle-details h2 { margin: 7px 0; font: 400 19px/1.2 "DM Serif Display", Georgia, serif; overflow-wrap: anywhere; }
@@ -229,7 +234,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .brand-mark { font-size: 38px; }
   .shuffle-hero { min-height: 460px; margin-inline: 6%; padding: 32px 6%; }
   .shuffle-hero--teaser { min-height: 360px; }
-  .shuffle-hero--compact { min-height: 220px; margin: 0; padding: 16px; justify-self: stretch; max-width: none; }
+  .shuffle-hero--compact { min-height: 0; margin: 0; padding: 0; }
+  .shuffle-card-heading { padding-inline: 16px; }
+  .shuffle-hero--compact .shuffle-content { padding: 18px 16px; }
+  .shuffle-hero--compact .shuffle-toolbar { padding: 12px; gap: 8px; }
+  .shuffle-hero--compact .shuffle-toolbar > div { gap: 8px; }
+  .shuffle-hero--compact .shuffle-toolbar select { width: 132px; }
   .shuffle-pick { grid-template-columns: 1fr; gap: 20px; }
   .shuffle-details { min-height: 320px; }
   .shuffle-details h1 { font-size: 26px; }

@@ -54,30 +54,40 @@ const pageFocuses = sectionFocuses[pageSection ?? 'Warmup']
 const sectionCopy = {
   'Getting Started': {
     label: 'ABSOLUTE BEGINNERS',
-    intro: 'Just picked up a guitar? Start with a first lesson, get comfortable with the basics, then try your first chords and songs. Choose one lesson and work at your own pace.',
+    intro: 'Start with the basics, learn your first chords, and play your first songs. Choose one lesson and take it at your own pace.',
   },
   Warmup: {
     label: 'DAILY PRACTICE',
-    intro: 'Get ready to play with focused warm-ups for your left hand, picking hand, coordination, and rhythm. Choose a lesson and ease into your practice at a comfortable pace.',
+    intro: 'Ease into your practice with exercises for your fretting hand, picking hand, coordination, and rhythm.',
   },
   'Scales & Chords': {
     label: 'FRETBOARD & HARMONY',
-    intro: 'Explore scale shapes, build useful chords, and connect them through progressions. Pick a focus and a lesson that fits your current level, then practice it slowly before adding speed.',
+    intro: 'Explore scale shapes, chord voicings, and progressions. Pick a focus, choose your level, and find a lesson to practice.',
   },
 }
 const videoData: unknown[] = catalog
 const catalogVideos: Video[] = videoData.filter(isVideo)
 if (catalogVideos.length !== catalog.length) storageWarning = 'Some entries in src/videos.json are invalid and could not be displayed.'
-const teaserPool = catalogVideos.filter((video) => shuffleLevel === null || video.level === shuffleLevel)
+const teaserPool = catalogVideos.filter((video) => (pageSection === null || getVideoSection(video) === pageSection)
+  && (shuffleLevel === null || video.level === shuffleLevel))
 const teaserVideo = teaserPool.length ? teaserPool[Math.floor(Math.random() * teaserPool.length)] : null
 const teaserThumbnailUrl = teaserVideo ? youtubeThumbnailUrl(teaserVideo.url) : null
+const sectionShuffle = pageSection ? `
+  <section id="shuffle-section" class="shuffle-hero shuffle-hero--compact shuffle-hero--teaser" aria-label="${escape(pageSection)} shuffle">
+    <div class="shuffle-card-heading"><span>LESSON PICKER</span><span class="shuffle-card-hint">From this collection</span></div>
+    <div id="shuffle-content" class="shuffle-content" aria-live="polite">
+      ${teaserThumbnailUrl ? `<div class="shuffle-backdrop" aria-hidden="true"><img data-video-thumbnail src="${teaserThumbnailUrl}" alt="" decoding="async"></div>` : ''}
+      <div class="shuffle-teaser"><h2>Find your next lesson.</h2><p>A random pick from ${escape(pageSection)}.</p></div>
+    </div>
+    <div class="shuffle-toolbar"><div><label for="shuffle-level">Level</label><select id="shuffle-level"><option value="">All levels</option>${levels.map((level) => `<option${shuffleLevel === level ? ' selected' : ''}>${level}</option>`).join('')}</select></div>${shuffleButton('Shuffle')}</div>
+  </section>` : ''
 
 app.innerHTML = `
   <div class="shell">
     <header class="topbar"><a class="brand" href="./" aria-label="T's Guitar Library home"><span class="brand-mark">T<span>.</span></span><span>T's Guitar Library</span></a><nav aria-label="Main navigation"><a href="./getting-started.html"${pageSection === 'Getting Started' ? ' aria-current="page"' : ''}>Getting Started</a><a href="./warmup.html"${pageSection === 'Warmup' ? ' aria-current="page"' : ''}>Warmup</a><a href="./scales-chords.html"${pageSection === 'Scales & Chords' ? ' aria-current="page"' : ''}>Scales &amp; Chords</a></nav></header>
     <main>
       ${pageSection ? '' : `<section class="shuffle-intro"><p>Your personalized practice portal and window to guitar YouTube.</p></section><section id="shuffle-section" class="shuffle-hero shuffle-hero--teaser"><div class="shuffle-toolbar"><label for="shuffle-level">Shuffle level</label><select id="shuffle-level"><option value="">All levels</option>${levels.map((level) => `<option${shuffleLevel === level ? ' selected' : ''}>${level}</option>`).join('')}</select></div><div id="shuffle-content" class="shuffle-content" aria-live="polite">${teaserThumbnailUrl ? `<div class="shuffle-backdrop" aria-hidden="true"><img data-video-thumbnail src="${teaserThumbnailUrl}" alt="" decoding="async"></div>` : ''}<div class="shuffle-teaser"><h1>Find your next lesson.</h1><p>A guitar lesson, picked at random.</p>${shuffleButton()}</div></div></section>`}
-      ${pageSection ? `<section class="category-home section" id="categories"><div class="collection-copy"><div class="guide-title"><h1>${escape(pageSection)}</h1><p><strong>${escape(sectionCopy[pageSection].label)}</strong><span>${getVideos().length} VIDEO LESSONS</span></p></div><p class="collection-intro">${escape(sectionCopy[pageSection].intro)}</p></div><section id="shuffle-section" class="shuffle-hero shuffle-hero--compact shuffle-hero--teaser" aria-label="${escape(pageSection)} shuffle"><div class="shuffle-toolbar"><div><label for="shuffle-level">Shuffle level</label><select id="shuffle-level"><option value="">All levels</option>${levels.map((level) => `<option${shuffleLevel === level ? ' selected' : ''}>${level}</option>`).join('')}</select></div>${shuffleButton()}</div><div id="shuffle-content" class="shuffle-content" aria-live="polite"><div class="shuffle-teaser"><h2>Pick a lesson.</h2><p>Shuffle this collection at your level.</p></div></div></section></section>` : ''}
+      ${pageSection ? `<section class="category-home section" id="categories"><div class="collection-copy"><div class="guide-title"><p><strong>${escape(sectionCopy[pageSection].label)}</strong><span>${getVideos().length} VIDEO LESSONS</span></p><h1>${escape(pageSection)}</h1></div><p class="collection-intro">${escape(sectionCopy[pageSection].intro)}</p></div>${sectionShuffle}</section>` : ''}
       <section class="library section" id="videos"><div class="section-heading library-heading"><h2>${pageSection === 'Getting Started' ? 'Beginner lessons' : pageSection ?? 'All Videos'}</h2><button class="button button-dark" id="show-form" disabled title="Adding videos is temporarily unavailable">Add video <span>＋</span></button></div><div class="library-toolbar">${pageSection ? '<div class="filter-group"><span class="filter-label" id="focus-label">Filter by focus</span><div id="focus-filters" class="focus-filters" role="group" aria-labelledby="focus-label"></div></div>' : ''}<span id="video-count" role="status" aria-atomic="true"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${pageFocuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
     </main><div id="storage-warning" role="status"></div>
   </div>`
@@ -126,7 +136,7 @@ function renderShuffleVideo() {
     const heading = document.createElement(pageSection ? 'h2' : 'h1')
     heading.textContent = `No ${shuffleLevel ? `${shuffleLevel.toLowerCase()} ` : ''}lessons available.`
     const message = document.createElement('p')
-    message.textContent = shuffleLevel ? 'Choose another level above to find a lesson.' : 'There are no videos in your library yet.'
+    message.textContent = shuffleLevel ? 'Choose another shuffle level to find a lesson.' : 'There are no videos in your library yet.'
     teaser.append(heading, message)
     shuffleContent.replaceChildren(teaser)
     return

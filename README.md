@@ -8,7 +8,7 @@ The shuffle-level selector offers All levels, Beginner, Intermediate, and Advanc
 
 Every catalog, including All Videos on the homepage, has an independent level filter. Section pages combine this with their compact focus filters. Focus counts reflect the selected level, and the result count shows how many lessons remain out of the whole collection. Select All levels and **All** focus to reset. Unrated saved lessons appear under All levels.
 
-Each section banner has a compact shuffle panel on its right, with the description and collection labels grouped beneath the title on the left. On smaller screens the panel stacks beneath the description. Section shuffle draws only from that page's collection and the selected shuffle level, independently of catalog focus and level filters. The homepage shuffle continues to use the entire library.
+Each section banner pairs collection labels, a heading, and a short description with an image-led lesson picker on the right. Its preview uses a blurred thumbnail from the current collection, with a decorative brown backdrop when images are unavailable. The level selector and shuffle button stay in a slim footer beneath the preview or selected lesson. On smaller screens the picker stacks beneath the description. Section shuffle draws only from that page's collection and the selected shuffle level, independently of catalog focus and level filters. The homepage shuffle continues to use the entire library.
 
 ## Run locally
 
