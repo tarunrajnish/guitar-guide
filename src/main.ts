@@ -44,6 +44,7 @@ const storedShuffleLevel = readStorage('guitar-guide-shuffle-level')
 let shuffleLevel: Level | null = isLevel(storedShuffleLevel) ? storedShuffleLevel : null
 if (storedShuffleLevel !== null && !isLevel(storedShuffleLevel)) storageWarning = 'Your saved shuffle level is invalid. Showing all levels until you choose a new one.'
 let filter = 'All'
+let libraryLevel: Level | null = null
 let lastShuffledUrl: string | null = null
 const pageSection: Section | null = window.location.pathname.endsWith('/getting-started.html')
   ? 'Getting Started'
@@ -76,7 +77,7 @@ app.innerHTML = `
     <header class="topbar"><a class="brand" href="./" aria-label="T's Guitar Library home"><span class="brand-mark">T<span>.</span></span><span>T's Guitar Library</span></a><nav aria-label="Main navigation"><a href="./getting-started.html"${pageSection === 'Getting Started' ? ' aria-current="page"' : ''}>Getting Started</a><a href="./warmup.html"${pageSection === 'Warmup' ? ' aria-current="page"' : ''}>Warmup</a><a href="./scales-chords.html"${pageSection === 'Scales & Chords' ? ' aria-current="page"' : ''}>Scales &amp; Chords</a></nav></header>
     <main>
       ${pageSection ? '' : `<section class="shuffle-intro"><p>Your personalized practice portal and window to guitar YouTube.</p></section><section id="shuffle-section" class="shuffle-hero shuffle-hero--teaser"><div class="shuffle-toolbar"><label for="shuffle-level">Shuffle level</label><select id="shuffle-level"><option value="">All levels</option>${levels.map((level) => `<option${shuffleLevel === level ? ' selected' : ''}>${level}</option>`).join('')}</select></div><div id="shuffle-content" class="shuffle-content" aria-live="polite">${teaserThumbnailUrl ? `<div class="shuffle-backdrop" aria-hidden="true"><img data-video-thumbnail src="${teaserThumbnailUrl}" alt="" decoding="async"></div>` : ''}<div class="shuffle-teaser"><h1>Find your next lesson.</h1><p>A guitar lesson, picked at random.</p>${shuffleButton()}</div></div></section>`}
-      ${pageSection ? `<section class="category-home section" id="categories"><div class="guide-title"><h1>${escape(pageSection)}</h1><p><strong>${escape(sectionCopy[pageSection].label)}</strong><span>${getVideos().length} VIDEO LESSONS</span></p></div><p class="collection-intro">${escape(sectionCopy[pageSection].intro)}</p></section>` : ''}
+      ${pageSection ? `<section class="category-home section" id="categories"><div class="collection-copy"><div class="guide-title"><h1>${escape(pageSection)}</h1><p><strong>${escape(sectionCopy[pageSection].label)}</strong><span>${getVideos().length} VIDEO LESSONS</span></p></div><p class="collection-intro">${escape(sectionCopy[pageSection].intro)}</p></div><section id="shuffle-section" class="shuffle-hero shuffle-hero--compact shuffle-hero--teaser" aria-label="${escape(pageSection)} shuffle"><div class="shuffle-toolbar"><div><label for="shuffle-level">Shuffle level</label><select id="shuffle-level"><option value="">All levels</option>${levels.map((level) => `<option${shuffleLevel === level ? ' selected' : ''}>${level}</option>`).join('')}</select></div>${shuffleButton()}</div><div id="shuffle-content" class="shuffle-content" aria-live="polite"><div class="shuffle-teaser"><h2>Pick a lesson.</h2><p>Shuffle this collection at your level.</p></div></div></section></section>` : ''}
       <section class="library section" id="videos"><div class="section-heading library-heading"><h2>${pageSection === 'Getting Started' ? 'Beginner lessons' : pageSection ?? 'All Videos'}</h2><button class="button button-dark" id="show-form" disabled title="Adding videos is temporarily unavailable">Add video <span>＋</span></button></div><div class="library-toolbar">${pageSection ? '<div class="filter-group"><span class="filter-label" id="focus-label">Filter by focus</span><div id="focus-filters" class="focus-filters" role="group" aria-labelledby="focus-label"></div></div>' : ''}<span id="video-count" role="status" aria-atomic="true"></span></div><div id="video-list" class="video-grid"></div><form id="video-form" class="video-form" hidden><div class="form-heading"><div><span class="form-kicker">YOUR VIDEOS</span><h3>Add video</h3></div><button type="button" class="close-form" aria-label="Close form">×</button></div><p>Saved in this browser.</p><div class="form-grid"><label>Title<input name="title" required maxlength="160" placeholder="Video title"></label><label>Creator<input name="creator" required maxlength="100" placeholder="Channel name"></label><label class="wide">YouTube URL<input name="url" required type="url" placeholder="https://www.youtube.com/watch?v=..."></label><label>Focus<select name="focus">${pageFocuses.map((focus) => `<option>${focus}</option>`).join('')}</select></label><label>Practice note <span>(optional)</span><input name="note" maxlength="160" placeholder="e.g. Finger independence"></label></div><p class="form-error" role="alert"></p><button class="button button-primary" type="submit">Save video <span>↗</span></button></form></section>
     </main><div id="storage-warning" role="status"></div>
   </div>`
@@ -92,6 +93,13 @@ function renderWarning() {
   warning.hidden = !storageWarning
 }
 
+const libraryToolbar = get('.library-toolbar')
+const levelControl = document.createElement('label')
+levelControl.className = 'library-level'
+levelControl.htmlFor = 'library-level'
+levelControl.innerHTML = `<span class="filter-label">Filter by level</span><select id="library-level" aria-controls="video-list"><option value="">All levels</option>${levels.map((level) => `<option>${level}</option>`).join('')}</select>`
+libraryToolbar.insertBefore(levelControl, get('#video-count'))
+const libraryLevelSelect = get<HTMLSelectElement>('#library-level')
 const focusFilters = document.querySelector<HTMLDivElement>('#focus-filters')
 const shuffleSection = document.querySelector<HTMLElement>('#shuffle-section')
 const shuffleContent = document.querySelector<HTMLDivElement>('#shuffle-content')
@@ -112,7 +120,7 @@ function renderShuffleVideo() {
     shuffleSection.classList.add('shuffle-hero--teaser')
     const teaser = document.createElement('div')
     teaser.className = 'shuffle-teaser'
-    const heading = document.createElement('h1')
+    const heading = document.createElement(pageSection ? 'h2' : 'h1')
     heading.textContent = `No ${shuffleLevel ? `${shuffleLevel.toLowerCase()} ` : ''}lessons available.`
     const message = document.createElement('p')
     message.textContent = shuffleLevel ? 'Choose another level above to find a lesson.' : 'There are no videos in your library yet.'
@@ -124,7 +132,8 @@ function renderShuffleVideo() {
   const url = youtubeUrl(video.url)!
   lastShuffledUrl = url
   shuffleSection.classList.remove('shuffle-hero--teaser')
-  shuffleContent.innerHTML = `<div class="shuffle-pick"><a class="shuffle-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube">${thumbnailContent(url)}</a><div class="shuffle-details"><span class="video-card-top">${personal ? '' : `${getVideoSection(video)} / `}${escape(video.focus)}</span><h1>${escape(video.title)}</h1><p class="creator">${escape(video.creator)}</p>${videoMetadata(video)}<a class="shuffle-watch" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Watch video ↗</a>${shuffleButton('Shuffle again', 'shuffle-again')}</div></div>`
+  const headingTag = pageSection ? 'h2' : 'h1'
+  shuffleContent.innerHTML = `<div class="shuffle-pick"><a class="shuffle-thumb" href="${escape(url)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${escape(video.title)} on YouTube">${thumbnailContent(url)}</a><div class="shuffle-details"><span class="video-card-top">${personal || pageSection ? '' : `${getVideoSection(video)} / `}${escape(video.focus)}</span><${headingTag}>${escape(video.title)}</${headingTag}><p class="creator">${escape(video.creator)}</p>${videoMetadata(video)}<a class="shuffle-watch" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Watch video ↗</a>${pageSection ? '' : shuffleButton('Shuffle again', 'shuffle-again')}</div></div>`
 }
 shuffleLevelSelect?.addEventListener('change', () => {
   const value = shuffleLevelSelect.value
@@ -137,20 +146,27 @@ shuffleLevelSelect?.addEventListener('change', () => {
 shuffleSection?.addEventListener('click', (event) => {
   if (!(event.target as HTMLElement).closest('#shuffle-button')) return
   renderShuffleVideo()
-  shuffleContent?.querySelector<HTMLButtonElement>('#shuffle-button')?.focus({ preventScroll: true })
+  shuffleSection.querySelector<HTMLButtonElement>('#shuffle-button')?.focus({ preventScroll: true })
+})
+libraryLevelSelect.addEventListener('change', () => {
+  const value = libraryLevelSelect.value
+  if (value !== '' && !isLevel(value)) throw new Error('Unsupported library level')
+  libraryLevel = value === '' ? null : value
+  renderVideos()
 })
 function renderVideos() {
   const videos = getVideos()
+  const matchingLevel = videos.filter(({ video }) => libraryLevel === null || video.level === libraryLevel)
   if (focusFilters) {
     focusFilters.innerHTML = ['All', ...pageFocuses].map((focus) => {
-      const total = focus === 'All' ? videos.length : videos.filter(({ video }) => video.focus === focus).length
+      const total = focus === 'All' ? matchingLevel.length : matchingLevel.filter(({ video }) => video.focus === focus).length
       return `<button type="button" class="focus-filter" data-category="${escape(focus)}" aria-pressed="${filter === focus}" aria-controls="video-list"><span>${escape(focus)}</span><span class="filter-count" aria-label="${total} ${total === 1 ? 'video' : 'videos'}">${total}</span></button>`
     }).join('')
   }
-  const visible = videos.filter(({ video }) => filter === 'All' || video.focus === filter)
-  count.textContent = filter === 'All' ? `${visible.length} ${visible.length === 1 ? 'VIDEO' : 'VIDEOS'}` : `${visible.length} OF ${videos.length} VIDEOS`
+  const visible = matchingLevel.filter(({ video }) => filter === 'All' || video.focus === filter)
+  count.textContent = filter === 'All' && libraryLevel === null ? `${visible.length} ${visible.length === 1 ? 'VIDEO' : 'VIDEOS'}` : `${visible.length} OF ${videos.length} VIDEOS`
   if (!visible.length) {
-    videoList.innerHTML = `<div class="empty-state"><h3>${videos.length ? 'No videos in this focus.' : 'No videos yet.'}</h3></div>`
+    videoList.innerHTML = `<div class="empty-state"><h3>${videos.length ? 'No lessons match these filters.' : 'No videos yet.'}</h3>${videos.length ? '<p>Try another level or choose All to reset the focus.</p>' : ''}</div>`
     return
   }
   videoList.innerHTML = visible.map(({ video, personal, index }) => {

@@ -6,7 +6,9 @@ The homepage shows a shuffle button above the full catalog. **Getting Started** 
 
 The shuffle-level selector offers All levels, Beginner, Intermediate, and Advanced, and remembers your choice in this browser. Choosing a level immediately picks a matching lesson; future shuffles stay within that level. Unrated legacy videos appear only under All levels. When a level has no matches, the app shows an explicit empty state.
 
-All section pages use compact focus filters directly above the lessons. Select a focus to update results in place, or **All** to reset. Each filter shows its lesson count; the active filter is highlighted.
+Every catalog, including All Videos on the homepage, has an independent level filter. Section pages combine this with their compact focus filters. Focus counts reflect the selected level, and the result count shows how many lessons remain out of the whole collection. Select All levels and **All** focus to reset. Unrated saved lessons appear under All levels.
+
+Each section banner has a compact shuffle panel on its right, with the description and collection labels grouped beneath the title on the left. On smaller screens the panel stacks beneath the description. Section shuffle draws only from that page's collection and the selected shuffle level, independently of catalog focus and level filters. The homepage shuffle continues to use the entire library.
 
 ## Run locally
 
